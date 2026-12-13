@@ -13,13 +13,13 @@
 <meta property="og:title" content="DIAMOND SLOT | プロ野球選手人生スロット">
 <meta property="og:description" content="ドラフト指名から引退まで、プロ野球選手の人生をスロットで回す無料ブラウザゲーム。通常／支配下登録確定／ドラ1／NPB助っ人の4モード、選択イベント、監督、順位表、BREAK RUSHやフリーズなどの演出付き。登録不要、セーブはブラウザに保存。">
 <meta property="og:url" content="https://yukikun555.github.io/diamond-slot/">
-<meta property="og:image" content="https://yukikun555.github.io/diamond-slot/ogp.png">
+<meta property="og:image" content="https://yukikun555.github.io/diamond-slot/ogp-anime.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DIAMOND SLOT | プロ野球選手人生スロット">
 <meta name="twitter:description" content="ドラフト指名から引退まで、プロ野球選手の人生をスロットで回す無料ブラウザゲーム。通常／支配下登録確定／ドラ1／NPB助っ人の4モード、選択イベント、監督、順位表、BREAK RUSHやフリーズなどの演出付き。登録不要、セーブはブラウザに保存。">
-<meta name="twitter:image" content="https://yukikun555.github.io/diamond-slot/ogp.png">
+<meta name="twitter:image" content="https://yukikun555.github.io/diamond-slot/ogp-anime.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23090d14'/%3E%3Cpath d='M50 12 L84 42 L50 90 L16 42 Z' fill='%23ffd45e'/%3E%3Cpath d='M16 42 H84 M50 12 L36 42 L50 90 L64 42' stroke='%23090d14' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <style>
 html,body{margin:0;padding:0;background:#090d14}
@@ -3520,10 +3520,10 @@ function updateFever(s){
 }
 
 /* ---------- BREAK RUSH\uFF08FEVER \u306E\u4E0A\u4F4D\u30FB\u6210\u9577\u30D6\u30FC\u30B9\u30C8\uFF09 ----------
-   \u7A81\u5165\uFF1A\u6210\u9577\u30D3\u30F3\u30B4\uFF0F\u91D1\u4EE5\u4E0A\u8907\u6570\uFF0FFEVER\u4E2D \u306B\u62BD\u9078\u3002\u7D99\u7D9A\u738760/70/80%\u3092\u62BD\u9078\u8868\u793A\u3057\u3001
-   \u6BCE\u5E74\u306E\u6210\u9577\u5F8C\u306B\u7D99\u7D9A\u62BD\u9078\u3002\u7A81\u5165\u4E2D\u306F\u6210\u9577\u5E45\u306B\u5B9F\u30D6\u30FC\u30B9\u30C8\uFF0860%:+2 70%:+3 80%:+4\u3001
+   \u7A81\u5165\uFF1A\u6210\u9577\u30D3\u30F3\u30B4\uFF0F\u91D1\u4EE5\u4E0A\u8907\u6570\uFF0FFEVER\u4E2D \u306B\u62BD\u9078\u3002\u7D99\u7D9A\u738745/55/65%\u3092\u62BD\u9078\u8868\u793A\u3057\u3001
+   \u6BCE\u5E74\u306E\u6210\u9577\u5F8C\u306B\u7D99\u7D9A\u62BD\u9078\u3002\u7A81\u5165\u4E2D\u306F\u6210\u9577\u5E45\u306B\u5B9F\u30D6\u30FC\u30B9\u30C8\uFF0845%:+1 55%:+2 65%:+3\u3001
    \u7403\u901F\u30DE\u30B9\u306F\u6280\u80FD\u5024\u30672\u500D+1\u63DB\u7B97\u3001\u9B42\u306F\u534A\u5206\u3001\u6295\u624B\u76E4\u9762\u306F-1\u3001\u80FD\u529B99\u30AD\u30E3\u30C3\u30D7\uFF09\u3002 */
-var RUSH_BOOST = { 60: 2, 70: 3, 80: 4 };
+var RUSH_BOOST = { 45: 1, 55: 2, 65: 3, 60: 2, 70: 3, 80: 4 };
 var forceFreezeNext = false, forceRushEntry = false, forceRushContinue = null;
 function rushBoost(){ return RUSH_BOOST[meta.rush.rate] || 0; }
 function renderRush(){
@@ -3531,7 +3531,7 @@ function renderRush(){
   document.body.classList.toggle('ds-breakrush', !!r.active);
   document.body.classList.toggle('ds-stage-gold', !!r.active);
   if (r.active) { document.body.classList.remove('ds-stage-sunset', 'ds-stage-night'); }
-  rushBanner.className = r.active ? 'on' + (r.rate >= 80 ? ' rate80' : '') : '';
+  rushBanner.className = r.active ? 'on' + (r.rate >= 65 ? ' rate80' : '') : '';
   rushBanner.textContent = r.active
     ? 'BREAK RUSH \u7D99\u7D9A\u7387' + r.rate + '% \uFF0F ' + (r.chain ? r.chain + '\u9023\u30C1\u30E3\u30F3\u4E2D' : '\u7A81\u5165\uFF01')
       + ' \uFF0F \u6210\u9577+' + rushBoost()
@@ -3555,7 +3555,7 @@ function rushEntryChance(cells, lineCount){
 }
 function drawRushRate(){
   var r = Math.random();
-  return r < 0.55 ? 60 : r < 0.87 ? 70 : 80;
+  return r < 0.55 ? 45 : r < 0.87 ? 55 : 65;
 }
 /* \u6210\u9577\u76E4\u9762\u3078\u30D6\u30FC\u30B9\u30C8\u3092\u5B9F\u6570\u5024\u3067\u4E0A\u4E57\u305B\uFF08\u80FD\u529B\u30FB\u30D3\u30F3\u30B4\u5224\u5B9A\u306B\u53CD\u6620\uFF09 */
 function applyRushBoost(g, cells, lines, side){
@@ -3605,12 +3605,12 @@ async function rushAfterGrowth(allCells, lineCount){
     var cont = forceRushContinue !== null ? forceRushContinue : Math.random() < r.rate / 100;
     forceRushContinue = null;
     if (cont) {
-      showOverlay('rush' + (r.rate >= 80 ? ' rainbow' : ''), '\u7D99\u7D9A\uFF01\uFF01',
+      showOverlay('rush' + (r.rate >= 65 ? ' rainbow' : ''), '\u7D99\u7D9A\uFF01\uFF01',
         'BREAK RUSH ' + r.rate + '% \uFF0F ' + (r.chain + 1) + '\u9023\u30C1\u30E3\u30F3\u3078', ms);
-      kyuin(r.rate >= 80 ? 5 : 4);
+      kyuin(r.rate >= 65 ? 5 : 4);
       wordYokoku('\u7D99\u7D9A\uFF01\uFF01');
-      fanfare(r.rate >= 80);
-      confetti(r.rate >= 80 ? 130 : 80);
+      fanfare(r.rate >= 65);
+      confetti(r.rate >= 65 ? 130 : 80);
     } else {
       var chain = r.chain;
       r.active = false; r.rate = 0; r.chain = 0;
@@ -3634,13 +3634,13 @@ async function rushAfterGrowth(allCells, lineCount){
   r.chain = 0;
   r.entries++;
   renderRush();
-  showOverlay('rush' + (r.rate >= 80 ? ' rainbow' : ''), 'BREAK RUSH\uFF01\uFF01',
+  showOverlay('rush' + (r.rate >= 65 ? ' rainbow' : ''), 'BREAK RUSH\uFF01\uFF01',
     '\u7D99\u7D9A\u7387' + r.rate + '% \uFF0F \u6B21\u306E\u6210\u9577\u304B\u3089\u5168\u30DE\u30B9+' + rushBoost(), ms + 350);
-  kyuin(r.rate >= 80 ? 5 : 4);
+  kyuin(r.rate >= 65 ? 5 : 4);
   groupYokoku(16, true);
-  explosion(r.rate >= 80);
+  explosion(r.rate >= 65);
   fanfare(true);
-  confetti(r.rate >= 80 ? 170 : 120);
+  confetti(r.rate >= 65 ? 170 : 120);
   shake();
   await wait(ms + 350);
   stopAllSE();
@@ -3648,10 +3648,10 @@ async function rushAfterGrowth(allCells, lineCount){
 }
 
 /* ---------- \u30D5\u30EA\u30FC\u30BA\u5FA9\u6D3B\uFF1D\u4F38\u3073\u307E\u304F\u308A\u78BA\u5B9A\uFF08\u30DE\u30A4\u30CA\u30B9\uFF0F\u30BC\u30ED \u2192 \u8679\uFF0B\u5168\u30DE\u30B9\u5E95\u4E0A\u3052\uFF09 ----------
-   \u5BFE\u8C61\u30DE\u30B9\uFF08\u6210\u9577\u5E45\u22640\uFF091\u3064\u306B\u3064\u304D0.6%\u3067\u62BD\u9078\u3057\u3001\u76E4\u9762\u3042\u305F\u308A\u6700\u59271\u30DE\u30B9\u3002
+   \u5BFE\u8C61\u30DE\u30B9\uFF08\u6210\u9577\u5E45\u22640\uFF091\u3064\u306B\u3064\u304D0.15%\u3067\u62BD\u9078\u3057\u3001\u76E4\u9762\u3042\u305F\u308A\u6700\u59271\u30DE\u30B9\u3002
    \u7121\u97F3\uFF0B\u6697\u8EE2\u306E\u3042\u3068\u3001\u305D\u306E\u30DE\u30B9\u3092\u8679\uFF08+8\u4EE5\u4E0A\uFF0F\u7403\u901F+4km/h\u4EE5\u4E0A\uFF09\u306B\u66F8\u304D\u63DB\u3048\u3001
    \u80FD\u529B\u5024\u30FB\u30D3\u30F3\u30B4\u5224\u5B9A\u306B\u3082\u53CD\u6620\u3059\u308B\u3002 */
-var FREEZE_PER_CELL = 0.006;
+var FREEZE_PER_CELL = 0.0015;
 function velocityOf(skill){ return Math.round(122 + skill * 0.46); }
 function freezeTargetAfter(x, before){
   if (x.label === '\u7403\u901F') {
@@ -4900,19 +4900,19 @@ var hMul = 1, hrMul = 1, rbiMul = 1, sbMul = 1;
 if (has('avg_hitter')) hMul *= 1.04;
 if (has('hit_machine')) hMul *= 1.06;
 if (has('lefty_o')) hMul *= 1.02;
-if (has('lefty_x')) hMul *= 0.98;
+if (has('lefty_x')) hMul *= 0.965;
 if (has('wide_angle')) hMul *= 1.02;
 if (has('infield_hit')) hMul *= 1.03;
 if (has('power_hitter')) hrMul *= 1.05;
 if (has('cleanup')) { hrMul *= 1.05; rbiMul *= 1.10;}
 if (has('summer_man')) hrMul *= 1.04;
 if (has('chance_o')) rbiMul *= 1.06;
-if (has('chance_x')) rbiMul *= 0.94;
+if (has('chance_x')) rbiMul *= 0.90;
 if (has('bases_loaded')) rbiMul *= 1.08;
 if (has('steal_o')) sbMul *= 1.15;
-if (has('steal_x')) sbMul *= 0.85;
-if (has('so_x')) { hMul *= 0.985; hrMul *= 1.02;}
-if (has('gidp_x')) rbiMul *= 0.96;
+if (has('steal_x')) sbMul *= 0.78;
+if (has('so_x')) { hMul *= 0.97; hrMul *= 1.02;}
+if (has('gidp_x')) rbiMul *= 0.93;
 if (has('god_hand')) sbMul *= 1.10;
 if (has('monster')) { hMul *= 1.04; hrMul *= 1.06; rbiMul *= 1.05; sbMul *= 1.05;}
 if (has('slow_starter')) { hMul *= 0.99; hrMul *= 0.98;}
@@ -4933,7 +4933,7 @@ s.ops = s.obp + s.slg;
 if (has('defense_master')) s.war += 0.30;
 if (has('strong_arm')) s.war += 0.20;
 if (has('throw_o')) s.war += 0.12;
-if (has('throw_x')) s.war -= 0.15;
+if (has('throw_x')) s.war -= 0.30;
 if (has('god_hand')) s.war += 0.60;
 if (has('late_inning')) s.war += 0.30;
 if (has('team_killer')) s.war += 0.25;
@@ -4952,9 +4952,9 @@ if (has('kire_o')) eraAdd -= 0.08;
 if (has('pinch_o')) eraAdd -= 0.06;
 if (has('guardian')) { svMul *= 1.08; eraAdd -= 0.10;}
 if (has('ninth_inning')) svMul *= 1.06;
-if (has('one_pitch')) eraAdd += 0.12;
-if (has('slow_start_x')) eraAdd += 0.08;
-if (has('slow_starter')) eraAdd += 0.05;
+if (has('one_pitch')) eraAdd += 0.20;
+if (has('slow_start_x')) eraAdd += 0.14;
+if (has('slow_starter')) eraAdd += 0.09;
 if (has('late_inning')) eraAdd -= 0.04;
 if (has('team_killer')) eraAdd -= 0.04;
 if (has('interleague')) eraAdd -= 0.03;
@@ -4966,8 +4966,8 @@ eraAdd += dsClamp((8 - total) * 0.008, -0.06, 0.05);
 s.k = Math.round(s.k * kMul);
 s.sv = Math.round(s.sv * svMul);
 if (has('walk_disease')) {
-if (dual) s.pbb = Math.round((s.pbb || 0) * 1.15);
-else s.bb = Math.round((s.bb || 0) * 1.15);
+if (dual) s.pbb = Math.round((s.pbb || 0) * 1.25);
+else s.bb = Math.round((s.bb || 0) * 1.25);
 }
 if (has('kire_o')) s.ha = Math.round((s.ha || 0) * 0.97);
 if (has('pickoff_o') || has('quick_o')) s.war += 0.10;
@@ -5190,13 +5190,13 @@ if (s.w >= 15) tryAdd('pinch_o', 0.55, '\u30B7\u30FC\u30BA\u30F315\u52DD');
 if (s.war >= 7) tryAdd('monster', 0.08, '\u30B7\u30FC\u30BA\u30F3WAR7\u8D85\u3048');
 /* \u6545\u969C\u30FB\u4E0D\u632F\u3067\u8D64\u7279 */
 var stage = s.injury14 && s.injury14.stage;
-if (stage === '\u9577\u671F\u96E2\u8131' || stage === '\u518D\u767A') tryAdd('fragile_x', 0.42, '\u9577\u671F\u96E2\u8131\u306E\u6545\u969C');
+if (stage === '\u9577\u671F\u96E2\u8131' || stage === '\u518D\u767A') tryAdd('fragile_x', 0.62, '\u9577\u671F\u96E2\u8131\u306E\u6545\u969C');
 if (s.war < -0.3 && (s.g || 0) >= 80) {
-if (role === '\u91CE\u624B') tryAdd('chance_x', 0.32, '\u4E00\u8ECD\u3067\u82E6\u3057\u3044\u30B7\u30FC\u30BA\u30F3');
-else tryAdd('one_pitch', 0.32, '\u4E00\u8ECD\u3067\u82E6\u3057\u3044\u30B7\u30FC\u30BA\u30F3');
+if (role === '\u91CE\u624B') tryAdd('chance_x', 0.52, '\u4E00\u8ECD\u3067\u82E6\u3057\u3044\u30B7\u30FC\u30BA\u30F3');
+else tryAdd('one_pitch', 0.52, '\u4E00\u8ECD\u3067\u82E6\u3057\u3044\u30B7\u30FC\u30BA\u30F3');
 }
 if ((role!== '\u91CE\u624B') && s.whip >= 1.55 && s.ip >= 60) {
-tryAdd('walk_disease', 0.38, 'WHIP\u304C\u60AA\u5316\u3057\u305F\u30B7\u30FC\u30BA\u30F3');
+tryAdd('walk_disease', 0.58, 'WHIP\u304C\u60AA\u5316\u3057\u305F\u30B7\u30FC\u30BA\u30F3');
 }
 /* ---- \u6210\u7E3E\u9023\u52D5\u30C8\u30EA\u30AC\u30FC\uFF08\u9752\u7279\u30FB\u8D64\u7279\u3092\u5C11\u3057\u51FA\u3084\u3059\u304F\u3002\u91D1\u7279\u306F\u5BFE\u8C61\u5916\uFF09 ----
 \u901A\u7B97\u7BC0\u76EE\u306E\u5230\u9054\u5E74\uFF0F\u9023\u7D9A\u30B7\u30FC\u30BA\u30F3\u306E\u4E00\u5B9A\u6210\u7E3E\u3067\u9752\u7279\u3001
@@ -5259,19 +5259,19 @@ triggerDraw(['blue'], 0.5, '3\u5E74\u9023\u7D9A135\u8A66\u5408\u51FA\u5834', 'to
 }
 /* \u5F31\u70B9\u304C\u6570\u5B57\u306B\u51FA\u305F\u5E74 */
 if ((s.pa || 0) >= 443 && s.dsSo != null && s.dsSo / s.pa >= 0.26) {
-triggerDraw(['red'], 0.45, '\u4E09\u632F\u304C\u76EE\u7ACB\u3064\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsSo + '\u4E09\u632F\uFF09', 'so_x');
+triggerDraw(['red'], 0.68, '\u4E09\u632F\u304C\u76EE\u7ACB\u3064\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsSo + '\u4E09\u632F\uFF09', 'so_x');
 }
 if ((s.pa || 0) >= 400 && (s.dsGidp || 0) >= 16) {
-triggerDraw(['red'], 0.45, '\u4F75\u6BBA\u6253\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsGidp + '\u4F75\u6BBA\uFF09', 'gidp_x');
+triggerDraw(['red'], 0.68, '\u4F75\u6BBA\u6253\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsGidp + '\u4F75\u6BBA\uFF09', 'gidp_x');
 }
 if ((s.g || 0) >= 100 && (s.dsErr || 0) >= 15) {
-triggerDraw(['red'], 0.45, '\u5931\u7B56\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsErr + '\u5931\u7B56\uFF09', 'throw_x');
+triggerDraw(['red'], 0.68, '\u5931\u7B56\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsErr + '\u5931\u7B56\uFF09', 'throw_x');
 }
 if ((s.pa || 0) >= 443 && s.avg > 0 && s.avg < 0.230) {
-triggerDraw(['red'], 0.3, '\u898F\u5B9A\u6253\u5E2D\u3067\u6253\u7387.230\u672A\u6E80');
+triggerDraw(['red'], 0.52, '\u898F\u5B9A\u6253\u5E2D\u3067\u6253\u7387.230\u672A\u6E80');
 }
 if (streak(function(x){ return x.ops > 0 && x.ops < 0.650 && (x.pa || 0) >= 400; }) === 2) {
-triggerDraw(['red'], 0.4, '2\u5E74\u9023\u7D9AOPS.650\u672A\u6E80');
+triggerDraw(['red'], 0.62, '2\u5E74\u9023\u7D9AOPS.650\u672A\u6E80');
 }
 }
 if (role!== '\u91CE\u624B' || dual) {
@@ -5292,28 +5292,28 @@ triggerDraw(['blue'], 0.5, '2\u5E74\u9023\u7D9A30\u30DB\u30FC\u30EB\u30C9', 'pin
 }
 var bbAllowed = dual? (s.pbb || 0): (s.bb || 0);
 if ((s.ip || 0) >= 60 && bbAllowed * 9 / s.ip >= 4.2) {
-triggerDraw(['red'], 0.45,
+triggerDraw(['red'], 0.68,
 '\u4E0E\u56DB\u7403\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + bbAllowed + '\u56DB\u7403\uFF09', 'walk_disease');
 }
 if ((s.ip || 0) >= 80 && s.dsHra != null && s.dsHra * 9 / s.ip >= 1.35) {
-triggerDraw(['red'], 0.45,
+triggerDraw(['red'], 0.68,
 '\u88AB\u672C\u5841\u6253\u304C\u591A\u3044\u30B7\u30FC\u30BA\u30F3\uFF08' + s.dsHra + '\u88AB\u5F3E\uFF09', 'one_pitch');
 }
 if ((s.ip || 0) >= 80 && s.era >= 4.80) {
-triggerDraw(['red'], 0.3, '\u9632\u5FA1\u73874.80\u4EE5\u4E0A\u306E\u30B7\u30FC\u30BA\u30F3');
+triggerDraw(['red'], 0.52, '\u9632\u5FA1\u73874.80\u4EE5\u4E0A\u306E\u30B7\u30FC\u30BA\u30F3');
 }
 }
 if (streak(function(x){ return x.war >= 3; }) === 2) {
 triggerDraw(['blue', 'green'], 0.5, '2\u5E74\u9023\u7D9AWAR3\u8D85\u3048');
 }
 if (streak(function(x){ return x.war < 0 && (x.g || 0) >= 60; }) === 2) {
-triggerDraw(['red'], 0.4, '2\u5E74\u9023\u7D9A\u30DE\u30A4\u30CA\u30B9WAR');
+triggerDraw(['red'], 0.62, '2\u5E74\u9023\u7D9A\u30DE\u30A4\u30CA\u30B9WAR');
 }
 /* \u597D\u6210\u7E3E\u3067\u8D64\u7279\u304C\u6D88\u3048\u308B */
 if (s.war >= 2.5) {
 player.ds.specials.slice().forEach(function(id){
 var sp = SPECIAL_BY_ID[id];
-if (sp && sp.color === 'red' && Math.random() < 0.45) removeSpecial(player, id, false);
+if (sp && sp.color === 'red' && Math.random() < 0.22) removeSpecial(player, id, false);
 });
 }
 }
@@ -5514,7 +5514,10 @@ var terms = [
 ['\u7279\u6B8A\u80FD\u529B', '\u9752\uFF1D\u30D7\u30E9\u30B9\u3001\u8D64\uFF1D\u30DE\u30A4\u30CA\u30B9\u3001\u91D1\uFF1D\u8D85\u30D7\u30E9\u30B9\uFF08\u6FC0\u30EC\u30A2\uFF09\u3001\u7DD1\uFF1D\u6761\u4EF6\u4ED8\u304D\u3067\u767A\u52D5\u3002\u52B9\u679C\u306F\u5B9F\u969B\u306B\u6210\u7E3E\u3078\u53CD\u6620\u3055\u308C\u307E\u3059\u3002'],
 ['\u6210\u9577\u30BF\u30A4\u30D7', '\u8D85\u65E9\u719F\uFF08\u30D4\u30FC\u30AF20\u301C24\u6B73\uFF09\u30FB\u65E9\u719F\uFF0822\u301C28\u6B73\uFF09\u30FB\u666E\u901A\uFF0825\u301C32\u6B73\uFF09\u30FB\u6669\u6210\uFF0830\u301C37\u6B73\u300135\u6B73\u304C\u5168\u76DB\u671F\u306E\u9078\u624B\u3082\uFF09\u30FB\u8D85\u6669\u6210\uFF0834\u301C42\u6B73\u300130\u4EE3\u5F8C\u534A\u3067\u81EA\u5DF1\u6700\u9AD8\u3092\u66F4\u65B0\uFF09\u306E5\u7A2E\u3002\u30BF\u30A4\u30D7\u5185\u3067\u3082\u500B\u4EBA\u5DEE\u304C\u3042\u308A\u307E\u3059\u3002\u6669\u6210\u306F\u82E5\u3044\u9803\u306E\u4F38\u3073\u304C\u920D\u304F\u3001\u30D4\u30FC\u30AF\u524D\u306B\u6226\u529B\u5916\u306B\u306A\u308B\u5371\u967A\u3068\u96A3\u308A\u5408\u308F\u305B\u3067\u3059\u3002\u5165\u56E3\u6642\u306F\u30B9\u30AB\u30A6\u30C8\u306E\u63A8\u5B9A\u3067\u3001\u6570\u5E74\u30D7\u30EC\u30FC\u3059\u308B\u3068\u78BA\u5B9A\u3057\u307E\u3059\u3002'],
 ['\u8870\u3048\u306B\u304F\u3055\u30FB\u9577\u5BFF', '\u6210\u9577\u30BF\u30A4\u30D7\u3068\u306F\u5225\u306B\u3001\u8870\u3048\u306E\u901F\u3055\u306B\u3082\u500B\u4EBA\u5DEE\u304C\u3042\u308A\u307E\u3059\u3002\u8010\u4E45\u529B\u304C\u9AD8\u304F\u8870\u3048\u306B\u304F\u3044\u9078\u624B\u306F40\u6B73\u300145\u6B73\u3001\u7A00\u306B50\u6B73\u307E\u3067\u73FE\u5F79\u3092\u7D9A\u3051\u3089\u308C\u307E\u3059\u3002\u5927\u602A\u6211\u3092\u3059\u308B\u3068\u8870\u3048\u304C\u65E9\u307E\u308A\u307E\u3059\u3002'],
-['\u602A\u6211\u3057\u3084\u3059\u3055', '\u8010\u4E45\u529B\u3067\u6C7A\u307E\u308A\u307E\u3059\u3002\u8010\u4E45\u529B\u304C\u9AD8\u3044\u307B\u3069\u6545\u969C\u3057\u306B\u304F\u304F\u3001\u3057\u3066\u3082\u8EFD\u75C7\u3067\u5FA9\u5E30\u3082\u65E9\u3044\u3002\u4F4E\u3044\u3068\u6545\u969C\u30FB\u91CD\u75C7\u5316\u3057\u3084\u3059\u304F\u3001\u5927\u602A\u6211\u3067\u8010\u4E45\u529B\u81EA\u4F53\u304C\u4E0B\u304C\u308B\u3053\u3068\u3082\u3042\u308A\u307E\u3059\u3002'],
+['\u602A\u6211\u3057\u3084\u3059\u3055', '\u8010\u4E45\u529B\u3067\u6C7A\u307E\u308A\u307E\u3059\u3002\u8010\u4E45\u529B\u304C\u9AD8\u3044\u307B\u3069\u6545\u969C\u3057\u306B\u304F\u304F\u3001\u3057\u3066\u3082\u8EFD\u75C7\u3067\u5FA9\u5E30\u3082\u65E9\u3044\u3002\u4F4E\u3044\u3068\u6545\u969C\u30FB\u91CD\u75C7\u5316\u3057\u3084\u3059\u304F\u3001\u5927\u602A\u6211\u3067\u8010\u4E45\u529B\u81EA\u4F53\u304C\u4E0B\u304C\u308B\u3053\u3068\u3082\u3042\u308A\u307E\u3059\u3002\u602A\u6211\u306B\u306F\u8EFD\u50B7\u301C\u91CD\u50B7\u306E\u6BB5\u968E\u304C\u3042\u308A\u3001\u6295\u624B\u306E\u8098\u306F\u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3\u624B\u8853\uFF08\u9577\u671F\u96E2\u8131\u30FB\u7403\u901F\u4F4E\u4E0B\u30FB\u518D\u767A\u30EA\u30B9\u30AF\uFF09\u306B\u306A\u308B\u3053\u3068\u3082\u3042\u308A\u307E\u3059\u3002'],
+['\u30B9\u30E9\u30F3\u30D7\u30FB\u30A4\u30C3\u30D7\u30B9\u30FB\u30B8\u30F3\u30AF\u30B9', '\u597D\u6210\u7E3E\u306E\u7FCC\u5E74\u306F\u76F8\u624B\u306E\u5BFE\u7B56\u3067\u6210\u7E3E\u304C\u843D\u3061\u308B\u300C2\u5E74\u76EE\u306E\u30B8\u30F3\u30AF\u30B9\u300D\u3001\u611F\u899A\u304C\u565B\u307F\u5408\u308F\u306A\u3044\u300C\u30B9\u30E9\u30F3\u30D7\u300D\u3001\u6295\u3052\u3089\u308C\u306A\u304F\u306A\u308B\u300C\u30A4\u30C3\u30D7\u30B9\u300D\u304C\u8D77\u3053\u308B\u3053\u3068\u304C\u3042\u308A\u307E\u3059\u3002\u3044\u305A\u308C\u3082\u9078\u629E\u30A4\u30D9\u30F3\u30C8\u3084\u6642\u9593\u3067\u514B\u670D\u3067\u304D\u307E\u3059\u3002'],
+['\u8D77\u7528\u512A\u5148\u5EA6\u3068\u958B\u59CB\u30E2\u30FC\u30C9', '\u8D77\u7528\u306F\u6307\u540D\u9806\u4F4D\u306E\u5F85\u9047\u3067\u306F\u306A\u304F\u3001\u5B9F\u7E3E\u30FB\u80FD\u529B\u30FB\u30C1\u30FC\u30E0\u4E8B\u60C5\u3067\u6C7A\u307E\u308A\u307E\u3059\u3002\u30C9\u30E91\u3084\u6CE8\u76EE\u9078\u624B\u304C\u82E5\u624B\u671F\u306B\u307B\u3093\u306E\u5C11\u3057\u8D77\u7528\u3055\u308C\u3084\u3059\u3044\u88DC\u6B63\u306F\u3042\u308A\u307E\u3059\u304C\u5FAE\u5C0F\u3067\u3001\u7D50\u679C\u3092\u51FA\u305B\u3070\u4E0B\u4F4D\u6307\u540D\u30FB\u80B2\u6210\u51FA\u8EAB\u3067\u3082\u5E2D\u3092\u63B4\u3081\u307E\u3059\u3002\u652F\u914D\u4E0B\u78BA\u5B9A\uFF0F\u30C9\u30E91\u30E2\u30FC\u30C9\u306F\u300C\u305D\u306E\u6307\u540D\u3092\u53D7\u3051\u308B\u3060\u3051\u306E\u624D\u80FD\u3092\u6301\u3063\u3066\u751F\u307E\u308C\u308B\u300D\u958B\u59CB\u6761\u4EF6\u3067\u3001\u5F85\u9047\u305D\u306E\u3082\u306E\u306F\u901A\u5E38\u3068\u307B\u307C\u540C\u3058\u3067\u3059\u3002'],
+['\u540D\u7403\u4F1A\u30FB\u6BBF\u5802\u5165\u308A\u306E\u5272\u5408', '\u5230\u9054\u8005\u306E\u6307\u540D\u9806\u4F4D\u5185\u8A33\u306F\u5B9F\u30C7\u30FC\u30BF\uFF08\u540D\u7403\u4F1A\u306F1\u4F4D\u7D044\u5272\u30FB2\u301C3\u4F4D\u7D043\u5272\u30FB4\u4F4D\u4EE5\u4E0B\u7D042\u5272\u3001\u6BBF\u5802\u5165\u308A\u306F1\u4F4D\u7D045\u5272\uFF09\u306B\u5BC4\u305B\u3066\u3044\u307E\u3059\u3002\u305F\u3060\u30572\u4F4D\u4EE5\u4E0B\u306E\u6307\u540D\u3067\u3082\u5E0C\u671B\u304C\u6301\u3066\u308B\u3088\u3046\u3001\u6295\u624B\u306E\u6BBF\u5802\u5165\u308A\u30FB\u540D\u7403\u4F1A\u7387\u306F\u73FE\u5B9F\uFF08\u540D\u7403\u4F1A\u5230\u9054\u8005\u306E\u6295\u624B\u306F\u7D0435%\uFF09\u3088\u308A\u307B\u3093\u306E\u5C11\u3057\u9AD8\u3081\u306B\u8A2D\u5B9A\u3057\u3001\u5230\u9054\u8005\u306E\u6295\u624B\u30FB\u91CE\u624B\u69CB\u6210\u304C55\u5BFE45\u7A0B\u5EA6\uFF08\u6295\u624B55%\u4EE5\u4E0B\u30FB\u91CE\u624B45%\u4EE5\u4E0A\uFF09\u306B\u53CE\u307E\u308B\u3088\u3046\u5168\u4F53\u3067\u8ABF\u6574\u3057\u3066\u3044\u307E\u3059\u3002200\u52DD\u306F\u5C11\u3057\u76EE\u6307\u3057\u306B\u304F\u3044\u305F\u3081\u3001200\u52DD\u30FB250\u30BB\u30FC\u30D6\u3078\u306E\u9053\u306F\u73FE\u5B9F\u3088\u308A\u50C5\u304B\u306B\u7518\u304F\u3001\u30C9\u30E92\u4EE5\u964D\u30FB\u80B2\u6210\u51FA\u8EAB\u306E\u6295\u624B\u304C\u5927\u5316\u3051\u3059\u308B\u4F59\u5730\u3082\u6B8B\u3057\u3066\u3044\u307E\u3059\u3002\u80B2\u6210\u51FA\u8EAB\u306F\u300C\u5358\u5E74\u30D6\u30EC\u30A4\u30AF\u300D\u3067\u30BF\u30A4\u30C8\u30EB\u7D1A\u306E\u9802\u70B9\u306B\u306F\u5C4A\u304D\u3084\u3059\u304F\uFF08\u4E3B\u8981\u30BF\u30A4\u30C8\u30EB\u306E\u80B2\u6210\u51FA\u8EAB\u5360\u6709\u306F6\u301C8%\u7A0B\u5EA6\uFF09\u3001\u9577\u304F\u4E3B\u529B\u3067\u5C45\u7D9A\u3051\u308B\u5FC5\u8981\u304C\u3042\u308B\u540D\u7403\u4F1A\u5230\u9054\u3067\u306F\u5272\u5408\u304C\u4F4E\u3081\uFF083\u301C4%\u7A0B\u5EA6\uFF09\u306B\u306A\u308B\u69CB\u9020\u3067\u3059\u3002'],
 ['\u76E3\u7763', '\u5404\u7403\u56E3\u306B\u76E3\u7763\u304C\u3044\u3066\u3001\u65B9\u91DD\uFF08\u82E5\u624B\u7A4D\u6975\u8D77\u7528\uFF0F\u30D9\u30C6\u30E9\u30F3\u91CD\u8996\uFF0F\u6295\u624B\u8D77\u7528\u304C\u5927\u80C6\uFF0F\u5B88\u5099\u91CD\u8996\uFF0F\u6253\u6483\u91CD\u8996\uFF0F\u8D70\u5841\u91CD\u8996\uFF0F\u7CBE\u795E\u8AD6\uFF0F\u30C7\u30FC\u30BF\u91CD\u8996\uFF09\u304C\u8D77\u7528\u3084\u6545\u969C\u30EA\u30B9\u30AF\u306B\u5B9F\u969B\u306B\u52B9\u304D\u307E\u3059\u3002\u6210\u7E3E\u4E0D\u632F\u3067\u89E3\u4EFB\u3001\u512A\u52DD\u3067\u7D9A\u6295\u306A\u3069\u4EA4\u4EE3\u3082\u3042\u308A\u3001\u5F15\u9000\u3057\u305F\u540D\u9078\u624B\u3084\u540C\u671F\u30E9\u30A4\u30D0\u30EB\u304C\u76E3\u7763\u306B\u306A\u308B\u3053\u3068\u3082\u3042\u308A\u307E\u3059\u3002\u9078\u624B\u30AB\u30FC\u30C9\u3067\u73FE\u76E3\u7763\u3068\u76F8\u6027\u304C\u898B\u3089\u308C\u307E\u3059\u3002'],
 ['\u30B9\u30AB\u30A6\u30C8\u8A55\u4FA1', '\u6307\u540D\u9806\u4F4D\u306F\u30B9\u30AB\u30A6\u30C8\u306E\u898B\u7ACB\u3066\u3067\u6C7A\u307E\u308B\u305F\u3081\u3001\u4E0A\u4F4D\u6307\u540D\u3067\u3082\u80FD\u529B\u304C\u4F4E\u3044\u300C\u5927\u5916\u308C\u300D\u3084\u3001\u4E0B\u4F4D\u30FB\u80B2\u6210\u6307\u540D\u3067\u3082\u80FD\u529B\u304C\u9AD8\u3044\u300C\u6398\u308A\u51FA\u3057\u7269\u300D\u304C\u8D77\u3053\u308A\u307E\u3059\u3002\u7B54\u3048\u5408\u308F\u305B\u306F\u5F15\u9000\u30EA\u30B6\u30EB\u30C8\u3067\u898B\u3089\u308C\u307E\u3059\u3002']
 ];
@@ -6037,14 +6040,14 @@ if (entryAge > peakAge + 3) peakAge = entryAge - 2 + Math.floor(rngFn() * 4);
 return peakAge;
 }
 /* \u8870\u3048\u901F\u5EA6\u306E\u500B\u4EBA\u5DEE\uFF08\u6210\u9577\u30BF\u30A4\u30D7\u3068\u306F\u72EC\u7ACB\uFF09\u3002
-\u9A5A\u7570\u7684\u306B\u8870\u3048\u306B\u304F\u3044\u9078\u624B\u304C6%\u304A\u308A\u3001\u9577\u5BFF\u306E\u4F1D\u8AAC\u67A0\u3092\u62C5\u3046\u3002
+\u9A5A\u7570\u7684\u306B\u8870\u3048\u306B\u304F\u3044\u9078\u624B\u304C3.5%\u304A\u308A\u3001\u9577\u5BFF\u306E\u4F1D\u8AAC\u67A0\u3092\u62C5\u3046\u3002
 \u8010\u4E45\u529B\u304C\u9AD8\u3044\u307B\u3069\u8870\u3048\u306B\u304F\u304F\u3001\u4F4E\u3044\u307B\u3069\u65E9\u3044\u3002 */
 function drawDeclineFactor(rngFn, durability){
 var r = rngFn();
-var base = r < 0.06 ? 0.30 + rngFn() * 0.20
-: r < 0.24 ? 0.55 + rngFn() * 0.25
-: r < 0.88 ? 0.80 + rngFn() * 0.40
-: 1.25 + rngFn() * 0.45;
+var base = r < 0.035 ? 0.34 + rngFn() * 0.20
+: r < 0.18 ? 0.60 + rngFn() * 0.28
+: r < 0.86 ? 0.88 + rngFn() * 0.42
+: 1.35 + rngFn() * 0.45;
 return Math.round(dsClamp(base * (1 - (durability - 55) * 0.005), 0.26, 1.9) * 100) / 100;
 }
 function declineWordFor(factor){
@@ -6059,7 +6062,7 @@ function effectiveDeclineFactor(player, prof){
 var f = prof && prof.declineFactor != null ? prof.declineFactor : 1;
 if (player && hasSpecial(player, 'ironman')) f *= 0.92;
 if (player && hasSpecial(player, 'tough_o')) f *= 0.97;
-if (player && hasSpecial(player, 'fragile_x')) f *= 1.06;
+if (player && hasSpecial(player, 'fragile_x')) f *= 1.10;
 return dsClamp(f, 0.24, 2);
 }
 /* \u539F\u5178\u306E\u6C7A\u5B9A\u8AD6\u90E8\u5206\uFF08\u7D20\u8CEA\u3078\u306E\u63A5\u8FD1\uFF0D\u8870\u3048\uFF09\u3068\u306E\u5DEE\u5206\u3060\u3051\u3092\u88DC\u6B63\u3059\u308B\u3002
@@ -6078,12 +6081,15 @@ if (age < peakAge) {
 var span = Math.max(3, peakAge - params.entryAge);
 var progress = dsClamp((age - params.entryAge) / span, 0, 1);
 var aShape = dsClamp(1.25 - (peakAge - 22) * 0.055, 0.3, 1.25);
-var rate = dsClamp((1.38 + Math.max(0, peakAge - 28.5) * 0.05) / span, 0.035, 0.38)
+var rate = dsClamp((1.05 + Math.max(0, peakAge - 28.5) * 0.05) / span, 0.03, 0.32)
 * (aShape + (1.55 - 2 * aShape) * progress);
 mine = gap > 0 ? gap * rate : Math.max(-0.7, gap * 0.05);
 } else {
 var yp = age - peakAge;
-var decline = (4.2 * (1 - Math.exp(-yp / 4.5)) + 0.07 * yp) * params.declineFactor;
+var lateExempt = (params.growthType === 'late' || params.growthType === 'superLate')
+? 0.72 : 1;
+var decline = (6.4 * (1 - Math.exp(-yp / 4.2)) + 0.14 * yp)
+* params.declineFactor * lateExempt;
 mine = (gap > 0 ? gap * 0.02 : 0) - decline;
 }
 return mine - orig;
@@ -6161,16 +6167,18 @@ if (player.twoWay && player.pitchSkills) d = Math.round((d + player.pitchSkills[
 return d;
 }
 function injuryShiftFor(player){
-var shift = dsClamp((durabilityOf(player) - 55) * 0.0026, -0.07, 0.07);
-if (hasSpecial(player, 'ironman')) shift += 0.035;
-if (hasSpecial(player, 'tough_o')) shift += 0.012;
-if (hasSpecial(player, 'fragile_x')) shift -= 0.012;
+var shift = dsClamp((durabilityOf(player) - 55) * 0.0042, -0.11, 0.11) - 0.028;
+if (hasSpecial(player, 'ironman')) shift += 0.04;
+if (hasSpecial(player, 'tough_o')) shift += 0.014;
+if (hasSpecial(player, 'fragile_x')) shift -= 0.02;
+var ds3risk = player.ds && player.ds.ds3 && player.ds.ds3.injuryRisk;
+if (ds3risk) shift -= ds3risk;
 return shift;
 }
 function injuryInfoFor(player){
 var shift = injuryShiftFor(player);
 var dur = durabilityOf(player);
-var rate = dsClamp(0.13 - shift, 0.01, 0.32);
+var rate = dsClamp(0.13 - shift, 0.01, 0.40);
 var severe = Math.max(0, 0.025 - shift);
 var label = dur >= 75 ? '\u4F4E\u3044\uFF08\u9244\u4EBA\u7D1A\uFF09' : dur >= 65 ? '\u4F4E\u3044'
 : dur >= 45 ? '\u666E\u901A' : dur >= 35 ? '\u9AD8\u3044' : '\u304B\u306A\u308A\u9AD8\u3044';
@@ -6421,7 +6429,8 @@ var gap = player.pot - g.before;
 var correction = growthCorrection(g.age, gap, {
 peakAge:prof.peakAge,
 declineFactor:effectiveDeclineFactor(player, prof),
-entryAge:player.entryAge
+entryAge:player.entryAge,
+growthType:prof.growthType
 });
 g.dsTypeCorrection = 0;
 if (Math.abs(correction) < 0.01) return g;
@@ -6501,15 +6510,15 @@ var ability = s.ability || player.base;
 var dur = durabilityOf(player);
 var prob;
 if (s.age < 40) {
-prob = (ability - 55) * 0.02 + (dur - 55) * 0.008 + (1 - factor) * 0.55;
-prob = dsClamp(prob, 0.01, 0.8);
+prob = (ability - 59) * 0.02 + (dur - 55) * 0.008 + (1 - factor) * 0.45;
+prob = dsClamp(prob, 0.01, 0.7);
 } else if (s.age <= 42) {
-prob = 0.04 + (ability - 50) * 0.03 + (dur - 55) * 0.012 + (1 - factor) * 0.85;
-prob = dsClamp(prob, 0.02, 0.95);
+prob = 0.02 + (ability - 54) * 0.03 + (dur - 55) * 0.012 + (1 - factor) * 0.7;
+prob = dsClamp(prob, 0.02, 0.88);
 } else {
-prob = 0.12 + (ability - 50) * 0.03 + (dur - 55) * 0.012
-+ (1 - factor) * 1.15 - (s.age - 43) * 0.04;
-prob = dsClamp(prob, 0.02, 0.97);
+prob = 0.06 + (ability - 54) * 0.03 + (dur - 55) * 0.012
++ (1 - factor) * 0.95 - (s.age - 43) * 0.05;
+prob = dsClamp(prob, 0.02, 0.9);
 }
 if (hasSpecial(player, 'ironman')) prob += 0.08;
 if (hasSpecial(player, 'tough_o')) prob += 0.03;
@@ -9231,7 +9240,8 @@ function pickChoiceDef(player, excludeCat){
   /* \u5371\u6A5F\u30FB\u30AD\u30E3\u30EA\u30A2\u306F\u6761\u4EF6\u3092\u6E80\u305F\u3057\u305F\u6642\u306B\u51FA\u3084\u3059\u304F\u3059\u308B */
   var weighted = [];
   pool.forEach(function(def){
-    var w = def.cat === '\u5371\u6A5F' || def.cat === '\u30AD\u30E3\u30EA\u30A2' ? 3
+    var w = /^(slump|yips|tj|jinx)_/.test(def.id) ? 7
+      : def.cat === '\u5371\u6A5F' || def.cat === '\u30AD\u30E3\u30EA\u30A2' ? 3
       : /^(buddy|compat|local)_/.test(def.id) ? 3 : 2;
     for (var i = 0; i < w; i++) weighted.push(def);
   });
@@ -9383,7 +9393,7 @@ function applyChoiceFx(player, option, tier){
       texts.push('\u8D64\u7279\u3092\u514B\u670D');
     }
   }
-  if (tier === 'disaster' && Math.random() < 0.45) {
+  if (tier === 'disaster' && Math.random() < 0.62) {
     var redPool = SPECIALS.filter(function(sp){ return sp.color === 'red' && specialEligible(player, sp); });
     if (redPool.length) {
       var q2 = [];
@@ -12925,10 +12935,10 @@ var START_MODES = [
     desc: '<b>\u901A\u5E38\u30E2\u30FC\u30C9</b>\uFF1A\u652F\u914D\u4E0B\u30FB\u80B2\u6210\u3059\u3079\u3066\u306E\u6307\u540D\u304C\u3042\u308A\u5F97\u307E\u3059\u3002',
     board: '12\u7403\u56E3 \u00B7 \u652F\u914D\u4E0B / \u80B2\u6210' },
   { id: 'main', label: '\u652F\u914D\u4E0B\u78BA\u5B9A', sub: '\u80B2\u6210\u6307\u540D\u306A\u3057',
-    desc: '<b>\u652F\u914D\u4E0B\u767B\u9332\u78BA\u5B9A\u30E2\u30FC\u30C9</b>\uFF1A\u80B2\u6210\u6307\u540D\u306F\u9664\u5916\u3002\u5FC5\u305A\u652F\u914D\u4E0B\uFF081\u301C7\u4F4D\u7A0B\u5EA6\uFF09\u3067\u5165\u56E3\u3057\u307E\u3059\u3002\u305D\u308C\u4EE5\u5916\u306F\u901A\u5E38\u901A\u308A\u3002',
+    desc: '<b>\u652F\u914D\u4E0B\u767B\u9332\u78BA\u5B9A\u30E2\u30FC\u30C9</b>\uFF1A\u80B2\u6210\u6307\u540D\u306F\u9664\u5916\u3002\u5FC5\u305A\u652F\u914D\u4E0B\uFF081\u301C7\u4F4D\u7A0B\u5EA6\uFF09\u3067\u5165\u56E3\u3057\u307E\u3059\u3002\u652F\u914D\u4E0B\u306B\u6307\u540D\u3055\u308C\u308B\u3060\u3051\u306E\u624D\u80FD\u3092\u6301\u3063\u3066\u751F\u307E\u308C\u308B\u4EBA\u751F\u3067\u30012\u4F4D\u4EE5\u4E0B\u304B\u3089\u3067\u3082\u540D\u7403\u4F1A\u7D1A\u306B\u5316\u3051\u308B\u53EF\u80FD\u6027\u306F\u5341\u5206\u3042\u308A\u307E\u3059\u3002\u8D77\u7528\u306E\u5F85\u9047\u306F\u901A\u5E38\u3068\u307B\u307C\u540C\u3058\u3067\u3059\u3002',
     board: '12\u7403\u56E3 \u00B7 \u652F\u914D\u4E0B\u6307\u540D\u78BA\u5B9A\uFF08\u80B2\u6210\u306A\u3057\uFF09' },
   { id: 'draft1', label: '\u30C9\u30E91', sub: '\u5FC5\u305A1\u4F4D\u6307\u540D',
-    desc: '<b>\u30C9\u30E91\u30E2\u30FC\u30C9</b>\uFF1A\u5FC5\u305A\u30C9\u30E9\u30D5\u30C81\u4F4D\u3067\u5165\u56E3\uFF08\u7AF6\u5408\u3082\u3042\u308A\uFF09\u3002\u80FD\u529B\u306F1\u4F4D\u76F8\u5F53\u306E\u5206\u5E03\u3067\u3001\u30B9\u30AB\u30A6\u30C8\u5927\u5916\u308C\u3082\u8D77\u3053\u308A\u307E\u3059\u3002',
+    desc: '<b>\u30C9\u30E91\u30E2\u30FC\u30C9</b>\uFF1A\u5FC5\u305A\u30C9\u30E9\u30D5\u30C81\u4F4D\u3067\u5165\u56E3\uFF08\u7AF6\u5408\u3082\u3042\u308A\uFF09\u30021\u4F4D\u306B\u6307\u540D\u3055\u308C\u308B\u3060\u3051\u306E\u624D\u80FD\u3092\u6301\u3063\u3066\u751F\u307E\u308C\u308B\u4EBA\u751F\u3067\u3059\u304C\u3001\u30B9\u30AB\u30A6\u30C8\u5927\u5916\u308C\u3082\u8D77\u3053\u308A\u307E\u3059\u3002\u8D77\u7528\u306E\u5F85\u9047\u306F\u307B\u3093\u306E\u5C11\u3057\u3060\u3051\u3002\u7D50\u679C\u304C\u51FA\u306A\u3051\u308C\u3070\u5E2D\u306F\u4FDD\u8A3C\u3055\u308C\u307E\u305B\u3093\u3002',
     board: '12\u7403\u56E3 \u00B7 \u30C9\u30E9\u30D5\u30C81\u4F4D\u6307\u540D\u78BA\u5B9A' },
   { id: 'foreign', label: '\u52A9\u3063\u4EBA', sub: '\u6D77\u5916FA\u5951\u7D04',
     desc: '<b>NPB\u52A9\u3063\u4EBA\u30E2\u30FC\u30C9</b>\uFF1A\u6D77\u5916FA\u30FB\u52A9\u3063\u4EBA\u5951\u7D04\u3067\u5165\u56E3\u3057\u307E\u3059\u3002',
@@ -14054,8 +14064,8 @@ function routeReturnProb(player, s, dest, score) {
   var age = s.age || player.age || 30;
   if (age > 38 || score < 53) return 0;
   var ageFactor = age <= 30 ? 1 : age <= 33 ? 0.8 : age <= 36 ? 0.55 : 0.3;
-  var prob = (score - 52) * 0.008 * dest.returnFactor * ageFactor
-    + Math.max(0, score - 78) * 0.01;
+  var prob = ((score - 54) * 0.006 * dest.returnFactor * ageFactor
+    + Math.max(0, score - 78) * 0.008) * 0.62;
   return dsClamp(prob, 0, 0.45);
 }
 function routeRetireProb(player, s, dest, score) {
@@ -14813,8 +14823,10 @@ function ds2WeightedPick(rng, weights, exclude) {
 }
 /* \u5F97\u610F\u306E\u500B\u6570\u306F\u624D\u80FD\uFF08pot\uFF09\u3067\u5897\u3048\u3001\u82E6\u624B\u306F\u6700\u59272\u3064\uFF08\u306A\u3044\u5834\u5408\u3082\u3042\u308B\uFF09 */
 function ds2TalentCounts(pot, rng) {
-  var p3 = dsClamp(0.03 + (pot - 48) * 0.0045, 0.02, 0.32);
-  var p2 = dsClamp(0.26 + (pot - 48) * 0.002, 0.18, 0.42);
+  /* \u5F97\u610F\u306E\u500B\u6570\u306F\u7D20\u8CEA\u3060\u3051\u3067\u306A\u304F\u3001\u6307\u540D\u9806\u4F4D\u3068\u7121\u95A2\u4FC2\u306A\u300C\u96A0\u308C\u305F\u624D\u80FD\u300D\u306E
+     \u62BD\u9078\u3067\u3082\u6C7A\u307E\u308B\u3002\u4E0B\u4F4D\u6307\u540D\u30FB\u80B2\u6210\u3067\u3082\u5F97\u610F3\u3064\u306E\u9078\u624B\u304C\u4E00\u5B9A\u5272\u5408\u751F\u307E\u308C\u308B\u3002 */
+  var p3 = dsClamp(0.055 + (pot - 48) * 0.0032, 0.03, 0.32);
+  var p2 = dsClamp(0.27 + (pot - 48) * 0.0016, 0.19, 0.42);
   var roll = rng();
   var strong = roll < p3 ? 3 : roll < p3 + p2 ? 2 : 1;
   var wRoll = rng();
@@ -16530,6 +16542,656 @@ if (p) {
   ds2NormalizeHistory(p);
 }
 
+/* ================================================================
+   ds3\uFF1A\u5E0C\u5C11\u5EA6\u8ABF\u6574\uFF08\u540D\u7403\u4F1A \u901A\u5E380.5%\uFF0F\u652F\u914D\u4E0B\u78BA\u5B9A3%\uFF0F\u30C9\u30E91 5.5%\u76EE\u6A19\uFF09
+   - \u30D6\u30FC\u30B9\u30C8\u306E\u7A4D\u307F\u91CD\u306A\u308A\u3092\u9013\u6E1B\uFF08\u9078\u629E/\u30AA\u30D5\u88DC\u6B63\u30FB\u76F4\u63A5\u52B9\u679C\u30FB\u53C2\u52A0\u578B\u5831\u916C\u30FB
+     RUSH\u7A81\u5165\u30FB\u9752\u7DD1\u7279\u306E\u53D6\u5F97\u7387\u3068\u4FDD\u6301\u4E0A\u9650\uFF09\u3002\u91D1\u7279\u30FB\u8D64\u7279\u306E\u62BD\u9078\u81EA\u4F53\u306F\u7DAD\u6301\u3057\u3001
+     \u8D64\u7279\u306F\u4ED8\u304D\u3084\u3059\u304F\u30FB\u52B9\u679C\u3082\u5F37\u304F\uFF08\u65E2\u5B58\u7B87\u6240\u306E\u6570\u5024\u8ABF\u6574\u3068\u4F75\u7528\uFF09\u3002
+   - \u602A\u6211\u306E\u6BB5\u968E\uFF08\u8EFD\u50B7/\u4E2D\u50B7/\u91CD\u50B7/\u5927\u624B\u8853\uFF09\uFF1A\u30B7\u30FC\u30BA\u30F3\u5168\u4F11\u30FB\u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3
+     \u624B\u8853\u30FB\u80FD\u529B\u4F4E\u4E0B\u30FB\u518D\u767A\u30EA\u30B9\u30AF\u3092\u5B9F\u969B\u306B\u53CD\u6620\u3002\u8010\u4E45\u529B\u3068\u9023\u52D5\u3002
+   - 2\u5E74\u76EE\u306E\u30B8\u30F3\u30AF\u30B9\uFF0F\u597D\u6210\u7E3E\u306E\u53CD\u52D5\u3001\u30B9\u30E9\u30F3\u30D7\u3001\u30A4\u30C3\u30D7\u30B9\u3092\u72B6\u614B\u3068\u3057\u3066\u6301\u3061\u3001
+     \u6210\u7E3E\u88DC\u6B63\u30FB\u80FD\u529B\u30FB\u30A4\u30D9\u30F3\u30C8\u306B\u53CD\u6620\u3002\u56DE\u5FA9\u30FB\u514B\u670D\u306E\u9078\u629E\u30A4\u30D9\u30F3\u30C8\u3092\u7528\u610F\u3002
+   - \u4E00\u8ECD\u306E\u58C1\uFF08\u80FD\u529B\u304C\u8DB3\u308A\u306A\u3044\u9078\u624B\u306F\u8D77\u7528\u304C\u4F38\u3073\u306A\u3044\uFF09\u3068\u80B2\u6210\u306E\u58C1
+     \uFF08\u652F\u914D\u4E0B\u767B\u9332\u304C\u53B3\u3057\u304F\u3001\u5E74\u6570\u304C\u7D4C\u3064\u307B\u3069\u53B3\u3057\u3044\uFF09\u3067\u30E2\u30FC\u30C9\u5DEE\u3092\u4FDD\u3064\u3002
+   \u72B6\u614B\u306F p.ds.ds3 \u306B\u4FDD\u5B58\uFF08\u65E7\u30BB\u30FC\u30D6\u306F\u65E2\u5B9A\u5024\u3067\u88DC\u5B8C\uFF09\u3002AUTO\u3067\u6B62\u307E\u3089\u306A\u3044\u3002
+   ================================================================ */
+var DS3 = {
+  choiceMod: 0.078, offMod: 0.078, fxScale: 0.34, actionAdj: 0.2,
+  perfectKeep: 0.11, greatKeep: 0.3, rushEntry: 0.19,
+  special: 0.22, specialCap: 5,
+  /* \u958B\u59CB\u30E2\u30FC\u30C9\u306E\u300C\u5F85\u9047\u300D\u512A\u9047\u306F\u5FAE\u5C0F\u306B\u7559\u3081\u308B\uFF08ds4\uFF09\u3002\u30E2\u30FC\u30C9\u5DEE\u306E\u4E3B\u56E0\u306F
+     \u5165\u56E3\u6642\u306E\u96A0\u308C\u305F\u624D\u80FD\u306E\u62BD\u9078\uFF08DS4.modePot\uFF09\u3067\u3001\u8D77\u7528\u30FB\u533B\u7642\u30FB\u5951\u7D04\u306E
+     \u6211\u6162\u3068\u3044\u3063\u305F\u5F85\u9047\u3067\u306F\u8ABF\u6574\u3057\u306A\u3044\u3002 */
+  modeForm: { main: 0.4, draft1: 0.3 },
+  modeBoost: { main: 2.05, draft1: 1.68 },
+  modeHealth: { main: 0.004, draft1: 0.003 },
+  modeVeteran: { main: 1.15, draft1: 1.1 },
+  modeGrowth: { main: 0.08, draft1: 0.06 },
+  wallK: 0.17, wallCap: 4.5, devForm: 7.5, devYearForm: 1.2,
+  slumpBase: 0.07, yipsPit: 0.011, yipsBat: 0.007,
+  tjProb: 0.38, seasonOutProb: 0.45
+};
+function ensureDs3(player) {
+  if (!player || !player.ds) return null;
+  if (!player.ds.ds3 || typeof player.ds.ds3 !== 'object') {
+    player.ds.ds3 = {
+      slump: 0, slumpLevel: 0, yips: 0, jinx: 0, jinxYear: 0,
+      injuryRisk: 0, tjCount: 0, tjUntil: 0,
+      seasonOutYear: 0, rehabYear: 0, rehabFormMul: 1,
+      counters: {
+        injuryLight: 0, injurySevere: 0, tj: 0, surgery: 0,
+        slumpYears: 0, yipsYears: 0, jinxYears: 0, seasonOut: 0
+      }
+    };
+  }
+  if (!player.ds.ds3.counters) {
+    player.ds.ds3.counters = {
+      injuryLight: 0, injurySevere: 0, tj: 0, surgery: 0,
+      slumpYears: 0, yipsYears: 0, jinxYears: 0, seasonOut: 0
+    };
+  }
+  return player.ds.ds3;
+}
+var origEnsureDsDs3 = ensureDs;
+ensureDs = function(player) {
+  var ds = origEnsureDsDs3(player);
+  if (player && ds) ensureDs3(player);
+  return ds;
+};
+function ds3News(big, text, dark, prio) {
+  dsQueue.push({ type: 'ds3news', big: big, text: text,
+    dark: !!dark, prio: prio || 82 });
+}
+var origPlayDsQueueDs3 = playDsQueue;
+playDsQueue = async function() {
+  var items = dsQueue.filter(function(item) { return item.type === 'ds3news'; });
+  dsQueue = dsQueue.filter(function(item) { return item.type !== 'ds3news'; });
+  await origPlayDsQueueDs3();
+  if (!items.length || fxLevel === 0 || quick || turbo) return;
+  var unit = fast || auto ? 560 : 1300;
+  items.sort(function(a, b) { return b.prio - a.prio; });
+  for (var i = 0; i < Math.min(2, items.length); i++) {
+    showOverlay(items[i].dark ? 'dark' : 'cutin',
+      items[i].big, items[i].text, unit);
+    if (items[i].dark) { lowTone(); drum(0, 0.3, 110); }
+    else { kyuin(4); fanfare(false); }
+    await wait(unit);
+  }
+};
+
+/* ---------- \u30D6\u30FC\u30B9\u30C8\u9013\u6E1B ---------- */
+function ds3StartMode(player) {
+  if (!player) return 'draft';
+  return player.careerMode
+    || (player.ds && player.ds.startMode) || 'draft';
+}
+function ds3BoostMul(player) {
+  return DS3.modeBoost[ds3StartMode(player)] || 1;
+}
+function ds3ScaleMod(mod, s) {
+  ['growth', 'form', 'health'].forEach(function(k) {
+    if (typeof mod[k] === 'number' && mod[k] > 0) {
+      mod[k] = Math.round(mod[k] * s * 1000) / 1000;
+    }
+  });
+}
+function ds3ScaleFx(fx, player) {
+  if (!fx) return fx;
+  var scale = DS3.fxScale * ds3BoostMul(player || p);
+  var out = Object.assign({}, fx);
+  if (typeof out.soul === 'number' && out.soul > 0) out.soul *= scale;
+  if (typeof out.pot === 'number') out.pot *= scale;
+  if (typeof out.special === 'number') out.special *= scale;
+  if (out.skill && typeof out.skill.d === 'number' && out.skill.d > 0) {
+    out.skill = Object.assign({}, out.skill,
+      { d: Math.max(1, Math.round(out.skill.d * scale)) });
+  }
+  return out;
+}
+var origResolveChoiceDs3 = resolveChoiceSync;
+resolveChoiceSync = function(ev, opt, isAuto, grade) {
+  var r = origResolveChoiceDs3(ev, opt, isAuto, grade);
+  if (r && r.mod) ds3ScaleMod(r.mod, DS3.choiceMod * ds3BoostMul(p));
+  return r;
+};
+var origApplyOffseasonDs3 = applyOffseason;
+applyOffseason = function(player, s, menu, isAuto, grade) {
+  var before = player.ds && player.ds.offMod
+    ? Object.assign({}, player.ds.offMod) : {};
+  if (menu && menu.fx) {
+    menu = Object.assign({}, menu, { fx: ds3ScaleFx(menu.fx, player) });
+  }
+  var rec = origApplyOffseasonDs3(player, s, menu, isAuto, grade);
+  if (player.ds && player.ds.offMod) {
+    var om = player.ds.offMod;
+    ['growth', 'form', 'health'].forEach(function(k) {
+      var delta = (om[k] || 0) - (before[k] || 0);
+      if (delta > 0) om[k] = (before[k] || 0) + delta * DS3.offMod * ds3BoostMul(player);
+    });
+  }
+  return rec;
+};
+var origActionAdjustedDs3 = actionAdjustedRoll;
+actionAdjustedRoll = function(baseP, risk, grade) {
+  var r = origActionAdjustedDs3(baseP, risk, grade);
+  if (grade) {
+    var adjScale = DS3.actionAdj * ds3BoostMul(p);
+    var baseGreat = risk === 'gamble' ? 0.2 : 0.1;
+    r = {
+      p: baseP + (r.p - baseP) * adjScale,
+      greatMul: baseGreat + (r.greatMul - baseGreat) * adjScale
+    };
+  }
+  return r;
+};
+var origSlotRewardDs3 = applySlotActionReward;
+applySlotActionReward = function(res, growth, g, cells, lines, side, phase, tier) {
+  if (res && (res.grade === 'perfect' || res.grade === 'great')) {
+    var grade = res.grade;
+    var keepMul = ds3BoostMul(p);
+    if (grade === 'perfect'
+        && Math.random() >= Math.min(0.95, DS3.perfectKeep * keepMul)) grade = 'great';
+    else if (grade === 'great'
+        && Math.random() >= Math.min(0.95, DS3.greatKeep * keepMul)) grade = 'good';
+    if (grade !== res.grade) res = Object.assign({}, res, { grade: grade });
+  }
+  return origSlotRewardDs3(res, growth, g, cells, lines, side, phase, tier);
+};
+var origRushEntryDs3 = rushEntryChance;
+rushEntryChance = function(cells, lineCount) {
+  return origRushEntryDs3(cells, lineCount) * DS3.rushEntry * ds3BoostMul(p);
+};
+var origAddSpecialDs3 = addSpecial;
+addSpecial = function(player, id, queue, reason) {
+  var sp = SPECIAL_BY_ID[id];
+  if (sp && (sp.color === 'blue' || sp.color === 'green')) {
+    if (Math.random() >= Math.min(0.95, DS3.special * ds3BoostMul(player))) return false;
+    var held = (player.ds && player.ds.specials ? player.ds.specials : [])
+      .filter(function(x) {
+        var c = SPECIAL_BY_ID[x] && SPECIAL_BY_ID[x].color;
+        return c === 'blue' || c === 'green';
+      }).length;
+    if (held >= DS3.specialCap) return false;
+  }
+  return origAddSpecialDs3(player, id, queue, reason);
+};
+
+/* ---------- \u56DE\u5FA9\u30FB\u514B\u670D\u306E\u9078\u629E\u30A4\u30D9\u30F3\u30C8 ---------- */
+var DS3_CHOICES = [
+  chEv('slump_recover', '\u5371\u6A5F', '\u30B9\u30E9\u30F3\u30D7\u8131\u51FA\u306E\u304D\u3063\u304B\u3051',
+    '\u6253\u3063\u3066\u3082\u6295\u3052\u3066\u3082\u565B\u307F\u5408\u308F\u306A\u3044\u65E5\u3005\u304C\u7D9A\u3044\u3066\u3044\u308B\u3002\u3069\u3046\u7ACB\u3066\u76F4\u3059\uFF1F',
+    function(pl) { return !!(pl.ds && pl.ds.ds3 && pl.ds.ds3.slump > 0); }, [
+      chOpt('\u539F\u70B9\u56DE\u5E30\u306E\u731B\u7DF4\u7FD2', '\u57FA\u672C\u306B\u7ACB\u3061\u8FD4\u3063\u3066\u6C57\u3092\u304B\u304F\u3002\u6545\u969C\u30EA\u30B9\u30AF\u306F\u5C11\u3057\u5897\u3048\u308B',
+        'gamble', 0.55, { mod: { growth: 0.8, form: 1.2, health: -0.01 },
+          soul: 1, ds3: { kind: 'slump', mul: 1.15 } }),
+      chOpt('\u30B3\u30FC\u30C1\u3068\u30D5\u30A9\u30FC\u30E0\u3092\u5FB9\u5E95\u898B\u76F4\u3057', '\u6620\u50CF\u3068\u6570\u5B57\u3067\u539F\u56E0\u3092\u6F70\u3059',
+        'normal', 0.72, { mod: { growth: 0.5, form: 0.8 },
+          ds3: { kind: 'slump', mul: 1.1 } }),
+      chOpt('\u6C17\u5206\u8EE2\u63DB\u306B\u3057\u3063\u304B\u308A\u4F11\u990A', '\u5FC3\u8EAB\u3092\u30EA\u30BB\u30C3\u30C8\u3059\u308B\u3002\u6210\u9577\u306F\u63A7\u3048\u3081',
+        'safe', 0.85, { mod: { form: 0.5, health: 0.02 },
+          ds3: { kind: 'slump', mul: 0.95 } })
+    ], 'coach'),
+  chEv('yips_overcome', '\u5371\u6A5F', '\u30A4\u30C3\u30D7\u30B9\u3068\u5411\u304D\u5408\u3046',
+    '\u601D\u3046\u3088\u3046\u306B\u6295\u3052\u3089\u308C\u306A\u3044\u3002\u5468\u56F2\u3082\u6C17\u3065\u304D\u59CB\u3081\u3066\u3044\u308B\u3002\u3069\u3046\u3059\u308B\uFF1F',
+    function(pl) { return !!(pl.ds && pl.ds.ds3 && pl.ds.ds3.yips > 0); }, [
+      chOpt('\u5C02\u9580\u30C8\u30EC\u30FC\u30CA\u30FC\u306E\u514B\u670D\u30D7\u30ED\u30B0\u30E9\u30E0', '\u6BB5\u968E\u7684\u306B\u6295\u3052\u308B\u611F\u899A\u3092\u53D6\u308A\u623B\u3059',
+        'normal', 0.68, { mod: { form: 0.8 }, ds3: { kind: 'yips', mul: 1.2 } }),
+      chOpt('\u7126\u3089\u305A\u57FA\u672C\u7DF4\u7FD2\u3092\u7A4D\u3080', '\u77ED\u3044\u8DDD\u96E2\u304B\u3089\u78BA\u5B9F\u306B',
+        'safe', 0.82, { mod: { growth: 0.4, form: 0.4 },
+          ds3: { kind: 'yips', mul: 0.9 } }),
+      chOpt('\u601D\u3044\u5207\u3063\u3066\u5F79\u5272\u3092\u5909\u3048\u308B', '\u30B3\u30F3\u30D0\u30FC\u30C8\u3067\u5FC3\u6A5F\u4E00\u8EE2\u3092\u56F3\u308B',
+        'gamble', 0.5, { mod: { form: 0.6 }, posChange: true,
+          ds3: { kind: 'yips', mul: 1.25 } })
+    ], 'coach'),
+  chEv('tj_rehab', '\u5371\u6A5F', '\u5927\u624B\u8853\u5F8C\u306E\u30EA\u30CF\u30D3\u30EA\u65B9\u91DD',
+    '\u5FA9\u5E30\u307E\u3067\u306E\u9053\u306E\u308A\u306F\u9577\u3044\u3002\u30EA\u30CF\u30D3\u30EA\u306E\u65B9\u91DD\u3092\u6C7A\u3081\u3088\u3046\u3002',
+    function(pl) {
+      return !!(pl.ds && pl.ds.ds3 && pl.ds.ds3.tjUntil >= pl.year + 1);
+    }, [
+      chOpt('\u614E\u91CD\u306B\u3001\u78BA\u5B9F\u306B\u6CBB\u3059', '\u518D\u767A\u30EA\u30B9\u30AF\u3092\u4E0B\u3052\u3066\u4E07\u5168\u3067\u623B\u308B',
+        'safe', 0.9, { mod: { rehab: 'careful', health: 0.03, form: -0.5 },
+          ds3: { kind: 'tjCareful', mul: 1 } }),
+      chOpt('\u524D\u5012\u3057\u3067\u5B9F\u6226\u5FA9\u5E30\u3092\u72D9\u3046', '\u65E9\u3051\u308C\u3070\u4ECA\u5B63\u4E2D\u306B\u623B\u308C\u308B\u3002\u518D\u767A\u306E\u6016\u3055\u3082',
+        'gamble', 0.5, { mod: { rehab: 'push', form: 1.0, health: -0.02 },
+          ds3: { kind: 'tjPush', mul: 1 } })
+    ], 'coach'),
+  chEv('jinx_counter', '\u5371\u6A5F', '\u7814\u7A76\u3055\u308C\u5C3D\u304F\u3057\u305F\u4E8C\u5E74\u76EE',
+    '\u6628\u5E74\u306E\u597D\u6210\u7E3E\u3067\u3001\u76F8\u624B\u306E\u5BFE\u7B56\u304C\u5FB9\u5E95\u3055\u308C\u3066\u3044\u308B\u3002\u3053\u306E\u58C1\u3092\u3069\u3046\u8D8A\u3048\u308B\uFF1F',
+    function(pl) {
+      return !!(pl.ds && pl.ds.ds3 && pl.ds.ds3.jinx > 0
+        && pl.ds.ds3.jinxYear === pl.year + 1);
+    }, [
+      chOpt('\u5BFE\u7B56\u3092\u7814\u7A76\u3057\u8FD4\u3057\u3066\u9032\u5316\u3059\u308B', '\u5F31\u70B9\u3092\u6F70\u3057\u3066\u4E00\u6BB5\u4E0A\u3078',
+        'normal', 0.7, { mod: { form: 0.9, growth: 0.3 },
+          ds3: { kind: 'jinx', mul: 1.15 } }),
+      chOpt('\u3044\u3064\u3082\u901A\u308A\u81EA\u5206\u306E\u91CE\u7403\u3092\u3059\u308B', '\u614C\u3066\u306A\u3044\u3053\u3068\u304C\u4E00\u756A\u306E\u5BFE\u7B56',
+        'safe', 0.88, { mod: { form: 0.3 }, ds3: { kind: 'jinx', mul: 0.8 } }),
+      chOpt('\u5927\u80C6\u306B\u30B9\u30BF\u30A4\u30EB\u3092\u5909\u3048\u308B', '\u76F8\u624B\u306E\u60F3\u5B9A\u3092\u88CF\u5207\u308B\u8CED\u3051',
+        'gamble', 0.52, { mod: { growth: 1.0, form: 1.1 },
+          ds3: { kind: 'jinx', mul: 1.3 } })
+    ], 'coach')
+];
+DS3_CHOICES.forEach(function(def) {
+  if (!CHOICE_CATALOG.some(function(d) { return d.id === def.id; })) {
+    CHOICE_CATALOG.push(def);
+  }
+});
+var origApplyChoiceFxDs3 = applyChoiceFx;
+applyChoiceFx = function(player, option, tier) {
+  var fx = option.fx || {};
+  var scaled = fx ? Object.assign({}, option, { fx: ds3ScaleFx(fx, player) }) : option;
+  var applied = origApplyChoiceFxDs3(player, scaled, tier);
+  if (!fx.ds3 || !player.ds) return applied;
+  var st = ensureDs3(player);
+  if (!st) return applied;
+  var base = tier === 'great' ? 0.92 : tier === 'success' ? 0.68
+    : tier === 'fail' ? 0.28 : 0.05;
+  var recovered = Math.random() < Math.min(0.97, base * (fx.ds3.mul || 1));
+  if (fx.ds3.kind === 'slump') {
+    if (recovered) {
+      st.slump = 0; st.slumpLevel = 0;
+      applied.texts.push('\u30B9\u30E9\u30F3\u30D7\u8131\u51FA\u306E\u624B\u5FDC\u3048\uFF01');
+    } else applied.texts.push('\u307E\u3060\u672C\u8ABF\u5B50\u3067\u306F\u306A\u3044\u2026');
+  } else if (fx.ds3.kind === 'yips') {
+    if (recovered) {
+      st.yips = 0;
+      applied.texts.push('\u30A4\u30C3\u30D7\u30B9\u3092\u514B\u670D\u3057\u305F\uFF01');
+    } else applied.texts.push('\u514B\u670D\u306B\u306F\u3082\u3046\u5C11\u3057\u6642\u9593\u304C\u304B\u304B\u308A\u305D\u3046\u3060');
+  } else if (fx.ds3.kind === 'jinx') {
+    if (recovered) {
+      st.jinx = 0;
+      applied.texts.push('\u76F8\u624B\u306E\u5BFE\u7B56\u3092\u6253\u3061\u7834\u3063\u305F\uFF01');
+    } else {
+      st.jinx = Math.round(st.jinx * 0.55 * 10) / 10;
+      applied.texts.push('\u5BFE\u7B56\u306E\u5F71\u97FF\u306F\u5C11\u3057\u548C\u3089\u3044\u3060');
+    }
+  } else if (fx.ds3.kind === 'tjPush') {
+    if (recovered) {
+      st.seasonOutYear = 0; st.rehabYear = 0; st.tjUntil = 0;
+      applied.texts.push('\u30EA\u30CF\u30D3\u30EA\u304C\u9806\u8ABF\u306B\u9032\u307F\u3001\u5FA9\u5E30\u304C\u65E9\u307E\u3063\u305F\uFF01');
+    } else {
+      st.injuryRisk = Math.min(0.06, st.injuryRisk + 0.02);
+      applied.texts.push('\u7121\u7406\u304C\u305F\u305F\u308A\u3001\u60A3\u90E8\u306B\u5F35\u308A\u304C\u51FA\u305F\u2026');
+    }
+  } else if (fx.ds3.kind === 'tjCareful') {
+    st.injuryRisk = Math.max(0, st.injuryRisk - 0.01);
+    st.rehabFormMul = 0.5;
+    applied.texts.push('\u518D\u767A\u30EA\u30B9\u30AF\u3092\u6291\u3048\u3066\u5FA9\u5E30\u3092\u76EE\u6307\u3059');
+  }
+  return applied;
+};
+
+/* ---------- \u6210\u9577\uFF1A\u8EAB\u4F53\u7CFB\u306E\u8870\u3048\uFF0B\u4E0D\u632F\u5E74\u306E\u6210\u9577\u920D\u5316 ---------- */
+function ds3AdjustGrowth(player, g, deltaBase) {
+  if (!deltaBase) return;
+  var newBase = dsClamp(player.base + deltaBase, 12, 105);
+  var applied = newBase - player.base;
+  player.base = newBase;
+  g.after = player.base;
+  g.delta = g.after - g.before;
+  var adjustSide = function(afterArr, skillsArr) {
+    for (var i = 0; i < 9; i++) {
+      var add = i === 8 ? applied * 0.3 : i === 5 ? applied * 0.15 : applied;
+      afterArr[i] = dsClamp(Math.round(afterArr[i] + add), 10, 99);
+      skillsArr[i] = afterArr[i];
+    }
+  };
+  adjustSide(g.skillsAfter, player.skills);
+  g.cells = E.growthCells6(player, g);
+  g.lines = E.bingo6(g.cells);
+  if (player.twoWay && g.pitchAfter) {
+    adjustSide(g.pitchAfter, player.pitchSkills);
+    player.pitchSkill = player.pitchSkills.slice(0, 7)
+      .reduce(function(a, b) { return a + b; }, 0) / 7;
+    g.pitchCells = E.growthCells6({ labels: player.pitchLabels },
+      { skillsBefore: g.pitchBefore, skillsAfter: g.pitchAfter });
+    g.pitchLines = E.bingo6(g.pitchCells);
+  }
+}
+var origGrowthStageDs3 = E.growthStage;
+E.growthStage = function(player) {
+  var already = !!player.growthPending;
+  var g = origGrowthStageDs3(player);
+  if (already || !g || g.ds3GrowthApplied || player !== p) return g;
+  g.ds3GrowthApplied = true;
+  ensureDs(player);
+  var st = ensureDs3(player);
+  var prof = ensureProfile(player);
+  /* \u30B9\u30E9\u30F3\u30D7\uFF0F\u30A4\u30C3\u30D7\u30B9\uFF0F\u5927\u624B\u8853\u30EA\u30CF\u30D3\u30EA\u5E74\u306F\u6210\u9577\u3082\u920D\u308B */
+  var penalty = 0;
+  if (st.slump > 0) penalty -= st.slumpLevel >= 2 ? 1.1 : 0.7;
+  if (st.yips > 0) penalty -= 0.5;
+  if (st.tjUntil >= player.year + 1) penalty -= 0.8;
+  if (penalty) ds3AdjustGrowth(player, g, penalty);
+  /* \u958B\u59CB\u30E2\u30FC\u30C9\u306E\u6210\u9577\u4E0A\u4E57\u305B\u306F\u5FAE\u5C0F\uFF08ds4\uFF09\u3002\u30E2\u30FC\u30C9\u5DEE\u306F\u624D\u80FD\u306E\u62BD\u9078\u304C\u4E3B\u3002 */
+  var modeGrowth = DS3.modeGrowth[ds3StartMode(player)] || 0;
+  if (modeGrowth && player.year < 10) ds3AdjustGrowth(player, g, modeGrowth);
+  /* \u30D4\u30FC\u30AF\u5F8C\u306F\u8EAB\u4F53\u7CFB\uFF08\u8D70\u529B\u30FB\u5B88\u5099\u30FB\u7403\u901F\u30FB\u7403\u5A01\uFF09\u304C\u5148\u306B\u8870\u3048\u308B\u3002
+     \u6669\u6210\uFF0F\u8D85\u6669\u6210\u306F\u4F8B\u5916\u3068\u3057\u3066\u7DE9\u3084\u304B\u306B\u3059\u308B\u3002 */
+  if (prof && g.age > prof.peakAge + 1) {
+    var late = prof.growthType === 'late' || prof.growthType === 'superLate';
+    var pWear = Math.min(0.6, (g.age - prof.peakAge - 1) * 0.055)
+      * (late ? 0.5 : 1);
+    var changed = false;
+    var wearSide = function(afterArr, skillsArr, idxs) {
+      idxs.forEach(function(i) {
+        if (Math.random() < pWear && afterArr[i] > 10) {
+          afterArr[i] -= 1;
+          skillsArr[i] = afterArr[i];
+          changed = true;
+        }
+      });
+    };
+    if (player.role === '\u91CE\u624B' || player.twoWay) {
+      wearSide(g.skillsAfter, player.skills, [2, 3]);
+    }
+    if (player.role !== '\u91CE\u624B') {
+      wearSide(g.skillsAfter, player.skills, [6, 0]);
+    }
+    if (player.twoWay && g.pitchAfter) {
+      wearSide(g.pitchAfter, player.pitchSkills, [6, 0]);
+      player.pitchSkill = player.pitchSkills.slice(0, 7)
+        .reduce(function(a, b) { return a + b; }, 0) / 7;
+    }
+    if (changed) {
+      g.cells = E.growthCells6(player, g);
+      g.lines = E.bingo6(g.cells);
+      if (player.twoWay && g.pitchAfter) {
+        g.pitchCells = E.growthCells6({ labels: player.pitchLabels },
+          { skillsBefore: g.pitchBefore, skillsAfter: g.pitchAfter });
+        g.pitchLines = E.bingo6(g.pitchCells);
+      }
+    }
+  }
+  return g;
+};
+
+/* ---------- \u30B7\u30FC\u30BA\u30F3\uFF1A\u58C1\u30FB\u30B8\u30F3\u30AF\u30B9\u30FB\u30B9\u30E9\u30F3\u30D7\u30FB\u30A4\u30C3\u30D7\u30B9\u30FB\u602A\u6211\u306E\u6BB5\u968E ---------- */
+function ds3DropSkill(player, side, idx, amount) {
+  var arr = side === 'pitch' && player.pitchSkills
+    ? player.pitchSkills : player.skills;
+  arr[idx] = dsClamp(arr[idx] - amount, 10, 99);
+  if (player.twoWay && player.pitchSkills && idx === 8) {
+    player.pitchSkills[8] = player.skills[8];
+  }
+  if (side === 'pitch' && player.pitchSkills) {
+    player.pitchSkill = player.pitchSkills.slice(0, 7)
+      .reduce(function(a, b) { return a + b; }, 0) / 7;
+  }
+}
+var origSeasonDs3 = E.season;
+E.season = function(player) {
+  if (player !== p) return origSeasonDs3(player);
+  ensureDs(player);
+  var st = ensureDs3(player);
+  if (player.alive && !player.growthPending) E.growthStage(player);
+  var g = player.growthPending;
+  var year = player.year + 1;
+  var applied = { jinx: 0, slump: 0, yips: 0, seasonOut: false };
+  if (g && !g.ds3SeasonApplied) {
+    g.ds3SeasonApplied = true;
+    g.choice = g.choice || {};
+    var form = 0;
+    /* \u4E00\u8ECD\u306E\u58C1\uFF1A\u80FD\u529B\u304C\u8DB3\u308A\u306A\u3044\u9078\u624B\u306F\u8D77\u7528\u30FB\u6210\u7E3E\u304C\u4F38\u3073\u306A\u3044 */
+    form += Math.max(-DS3.wallCap, Math.min(0, (player.base - 60) * DS3.wallK));
+    /* \u80B2\u6210\u306E\u58C1\uFF1A\u652F\u914D\u4E0B\u767B\u9332\u307E\u3067\u306E\u9053\u306F\u53B3\u3057\u3044\u304C\u3001\u5B9F\u7E3E\u3067\u7A81\u7834\u3067\u304D\u308B\u6C34\u6E96\uFF08ds4\u3067\u7DE9\u548C\uFF09 */
+    if (player.dev) {
+      form -= DS3.devForm + Math.min(4, (player.yearsDev || 0) * DS3.devYearForm);
+    }
+    /* \u8D77\u7528\u512A\u5148\u5EA6\uFF1A\u4E0A\u4F4D\u6307\u540D\u307B\u3069\u82E5\u624B\u671F\u306B\u8D77\u7528\u3055\u308C\u3084\u3059\u304F\u3001\u4E0B\u4F4D\u6307\u540D\u306F
+       \u7D50\u679C\u3092\u51FA\u3055\u306A\u3044\u3068\u5E2D\u304C\u306A\u3044\u3002\u5B9F\u7E3E\u3092\u7A4D\u3080\u3068\u512A\u5148\u5EA6\u306E\u5F71\u97FF\u306F\u6D88\u3048\u308B\u3002 */
+    if (player.draftSlot && !player.foreign) {
+      /* \u8D77\u7528\u306F\u5F85\u9047\u3067\u306F\u306A\u304F\u5B9F\u7E3E\u30FB\u80FD\u529B\u30FB\u30C1\u30FC\u30E0\u4E8B\u60C5\u304C\u4E3B\u3002\u6307\u540D\u9806\u4F4D\u306B\u3088\u308B
+         \u512A\u5148\u5EA6\u306F\u5FAE\u5C0F\u3067\u3001\u7D50\u679C\u3092\u51FA\u305B\u3070\uFF08\u524D\u5E74WAR\u30FB\u4E8C\u8ECD\u7121\u53CC\u30FB\u901A\u7B97\u5B9F\u7E3E\uFF09
+         \u3059\u3050\u306B\u6D88\u3048\u308B\u3002\u30C9\u30E91\u3067\u3082\u7D50\u679C\u304C\u51FA\u306A\u3051\u308C\u3070\u5E2D\u306F\u4FDD\u8A3C\u3055\u308C\u306A\u3044\u3002 */
+      var prioByRound = { 1: 0.3, 2: 0.1, 3: -0.05, 4: -0.35, 5: -0.5, 6: -0.65, 7: -0.8 };
+      var prio = prioByRound[Math.min(7, player.draftSlot.round)] || 0;
+      if (player.draftSlot.tier) prio -= 0.3;
+      var prioFade = Math.max(0, 1 - (year - 1) / 5);
+      var lastSeason = player.history && player.history[player.history.length - 1];
+      if ((player.total && player.total.war >= 4) || year >= 6
+          || (lastSeason && (lastSeason.war || 0) >= 1.5)
+          || (player.ds && player.ds.promo)) prioFade = 0;
+      form += prio * prioFade;
+    }
+    /* \u958B\u59CB\u30E2\u30FC\u30C9\u306E\u671F\u5F85\uFF1A\u30C9\u30E91\u3084\u6CE8\u76EE\u9078\u624B\u304C\u5C11\u3057\u3060\u3051\u8D77\u7528\u3055\u308C\u3084\u3059\u3044\u306E\u306F
+       \u73FE\u5B9F\u306B\u3082\u3042\u308B\u304C\u3001\u88DC\u6B63\u306F\u5FAE\u5C0F\u306B\u7559\u3081\u308B\uFF08ds4\uFF09\u3002\u5B9F\u7E3E\u3092\u7A4D\u3080\u3068\u6D88\u3048\u308B\u3002 */
+    var modeFormBonus = DS3.modeForm[ds3StartMode(player)] || 0;
+    if (modeFormBonus) {
+      var modeFade = Math.max(0, 1 - (year - 1) / 9);
+      if ((player.total && player.total.war >= 10) || year >= 10) modeFade = 0;
+      form += modeFormBonus * modeFade;
+    }
+    if (st.jinx > 0 && st.jinxYear === year) {
+      form -= st.jinx;
+      applied.jinx = st.jinx;
+      st.counters.jinxYears++;
+    }
+    if (st.slump > 0) {
+      form -= st.slumpLevel >= 2 ? 5.8 : 3.2;
+      applied.slump = st.slumpLevel;
+      st.counters.slumpYears++;
+    }
+    if (st.yips > 0) {
+      form -= isPitP(player) ? 5.2 : 3.6;
+      applied.yips = 1;
+      st.counters.yipsYears++;
+    }
+    if (st.seasonOutYear === year) {
+      form -= 17;
+      applied.seasonOut = true;
+      st.counters.seasonOut++;
+    } else if (st.rehabYear === year) {
+      form -= 5 * (st.rehabFormMul || 1);
+    }
+    g.choice.form = (g.choice.form || 0) + form;
+    g.ds3Form = Math.round(form * 10) / 10;
+    var modeHealth = DS3.modeHealth[ds3StartMode(player)] || 0;
+    if (modeHealth) g.choice.health = (g.choice.health || 0) + modeHealth;
+  }
+  var s = origSeasonDs3(player);
+  if (!s) return s;
+  s.ds3Form = g ? g.ds3Form : 0;
+  if (applied.jinx) {
+    s.events.unshift(year === 2
+      ? '2\u5E74\u76EE\u306E\u30B8\u30F3\u30AF\u30B9\uFF1A\u76F8\u624B\u306E\u5BFE\u7B56\u306B\u82E6\u3057\u3093\u3060'
+      : '\u597D\u6210\u7E3E\u306E\u53CD\u52D5\uFF1A\u76F8\u624B\u306E\u5FB9\u5E95\u5BFE\u7B56\u306B\u82E6\u3057\u3093\u3060');
+    ds3News(year === 2 ? '2\u5E74\u76EE\u306E\u30B8\u30F3\u30AF\u30B9' : '\u597D\u6210\u7E3E\u306E\u53CD\u52D5',
+      '\u76F8\u624B\u306E\u5BFE\u7B56\u304C\u5FB9\u5E95\u3055\u308C\u3001\u601D\u3046\u3088\u3046\u306A\u6210\u7E3E\u304C\u6B8B\u305B\u306A\u304B\u3063\u305F', true, 80);
+    st.jinx = 0;
+  }
+  if (applied.slump) {
+    s.events.unshift(applied.slump >= 2
+      ? '\u6DF1\u523B\u306A\u30B9\u30E9\u30F3\u30D7\u306B\u9665\u3063\u305F\u30B7\u30FC\u30BA\u30F3' : '\u30B9\u30E9\u30F3\u30D7\u306B\u82E6\u3057\u3093\u3060\u30B7\u30FC\u30BA\u30F3');
+  }
+  if (applied.yips) {
+    s.events.unshift(isPitP(player)
+      ? '\u30A4\u30C3\u30D7\u30B9\u3067\u5236\u7403\u304C\u5D29\u308C\u305F\u30B7\u30FC\u30BA\u30F3' : '\u9001\u7403\u30A4\u30C3\u30D7\u30B9\u306B\u82E6\u3057\u3093\u3060\u30B7\u30FC\u30BA\u30F3');
+  }
+  if (applied.seasonOut) {
+    s.events.unshift('\u5927\u624B\u8853\u306E\u30EA\u30CF\u30D3\u30EA\u3067\u30B7\u30FC\u30BA\u30F3\u3092\u68D2\u306B\u632F\u3063\u305F');
+  }
+
+  /* --- \u602A\u6211\u306E\u6BB5\u968E\u3068\u5F8C\u907A\u75C7 --- */
+  var report = s.injury14;
+  var stage = report && report.stage;
+  if (stage === '\u9014\u4E2D\u96E2\u8131') {
+    st.counters.injuryLight++;
+    st.injuryRisk = Math.min(0.06, st.injuryRisk + 0.006);
+    if (Math.random() < 0.35) {
+      if (isPitP(player)) ds3DropSkill(player, 'main', Math.random() < 0.5 ? 0 : 3, 1);
+      else ds3DropSkill(player, 'main', Math.random() < 0.5 ? 2 : 3, 1);
+      s.events.push('\u602A\u6211\u306E\u5F71\u97FF\u3067\u8EAB\u4F53\u80FD\u529B\u304C\u5C11\u3057\u843D\u3061\u305F');
+    }
+  } else if (stage === '\u9577\u671F\u96E2\u8131' || stage === '\u518D\u767A') {
+    st.counters.injurySevere++;
+    st.injuryRisk = Math.min(0.06, st.injuryRisk + 0.015);
+    player.base = dsClamp(player.base - 1.5, 12, 105);
+    var profInj = ensureProfile(player);
+    if (profInj && profInj.declineFactor != null) {
+      profInj.declineFactor = Math.round(
+        dsClamp(profInj.declineFactor * 1.06, 0.26, 2) * 100) / 100;
+    }
+    var name = report.name || '';
+    var isPitcher = isPitP(player);
+    var tjChance = isPitcher
+      ? (/\u8098|\u80A9/.test(name) ? 0.55 : DS3.tjProb) : 0;
+    if (isPitcher && Math.random() < tjChance) {
+      /* \u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3\u624B\u8853\uFF1A\u9577\u671F\u96E2\u8131\u30FB\u7403\u901F\u4F4E\u4E0B\u30FB\u518D\u767A\u30EA\u30B9\u30AF */
+      st.counters.tj++;
+      st.tjCount++;
+      st.tjUntil = year + 1;
+      st.injuryRisk = Math.min(0.06, st.injuryRisk + 0.02);
+      var rehabMonths = 7 + Math.floor(Math.random() * 4);
+      player.rehab14 = {
+        name: '\u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3\u624B\u8853',
+        remaining: Math.max(player.rehab14 ? player.rehab14.remaining : 0,
+          rehabMonths)
+      };
+      ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 6, 4);
+      ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 0, 3);
+      ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 1, 2);
+      player.base = dsClamp(player.base - 1.5, 12, 105);
+      if (Math.random() < 0.65) {
+        st.seasonOutYear = year + 1;
+      } else {
+        st.rehabYear = year + 1;
+      }
+      st.rehabFormMul = 1;
+      s.events.push('\u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3\u624B\u8853\u3092\u53D7\u3051\u305F\u3002\u5FA9\u5E30\u307E\u3067\u9577\u3044\u30EA\u30CF\u30D3\u30EA\u304C\u7D9A\u304F');
+      ds3News('\u30C8\u30DF\u30FC\u30FB\u30B8\u30E7\u30F3\u624B\u8853',
+        '\u8098\u306E\u976D\u5E2F\u518D\u5EFA\u624B\u8853\u3002\u6765\u5B63\u306F\u30EA\u30CF\u30D3\u30EA\u306B\u5C02\u5FF5\u3057\u3001\u7403\u901F\u3082\u843D\u3061\u308B', true, 96);
+    } else if (!isPitcher && Math.random() < 0.3) {
+      /* \u91CE\u624B\u306E\u5927\u624B\u8853\uFF08\u819D\u30FB\u624B\u9996\u7B49\uFF09 */
+      st.counters.surgery++;
+      st.tjUntil = year + 1;
+      st.injuryRisk = Math.min(0.06, st.injuryRisk + 0.015);
+      if (/\u819D|\u8DB3\u9996/.test(name)) {
+        ds3DropSkill(player, 'main', 2, 3);
+        ds3DropSkill(player, 'main', 3, 2);
+      } else {
+        ds3DropSkill(player, 'main', 0, 2);
+        ds3DropSkill(player, 'main', 1, 2);
+      }
+      player.base = dsClamp(player.base - 1, 12, 105);
+      if (Math.random() < 0.6) st.seasonOutYear = year + 1;
+      else st.rehabYear = year + 1;
+      st.rehabFormMul = 1;
+      s.events.push(name + '\u306E\u624B\u8853\u3092\u53D7\u3051\u305F\u3002\u6765\u5B63\u306F\u30EA\u30CF\u30D3\u30EA\u304C\u4E2D\u5FC3\u306B\u306A\u308B');
+      ds3News('\u5927\u624B\u8853\u3067\u9577\u671F\u96E2\u8131',
+        name + '\u306E\u624B\u8853\u3002\u5FA9\u5E30\u5F8C\u306E\u80FD\u529B\u4F4E\u4E0B\u3068\u518D\u767A\u30EA\u30B9\u30AF\u3092\u62B1\u3048\u308B', true, 94);
+    } else {
+      if (isPitcher) {
+        ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 6, 2);
+        ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 3, 2);
+      } else {
+        ds3DropSkill(player, 'main', 2, 2);
+        ds3DropSkill(player, 'main', 3, 1);
+      }
+      if (Math.random() < DS3.seasonOutProb) {
+        st.seasonOutYear = year + 1;
+        s.events.push('\u91CD\u50B7\u306E\u305F\u3081\u3001\u6765\u5B63\u306F\u307B\u307C\u5168\u4F11\u306E\u898B\u8FBC\u307F');
+      } else {
+        st.rehabYear = year + 1;
+        st.rehabFormMul = 1;
+      }
+      ds3News('\u91CD\u50B7\u3067\u9577\u671F\u96E2\u8131',
+        (name || '\u5927\u602A\u6211') + '\u3002\u8EAB\u4F53\u80FD\u529B\u306E\u4F4E\u4E0B\u3068\u518D\u767A\u30EA\u30B9\u30AF\u304C\u6B8B\u308B', true, 90);
+    }
+  } else if (stage === '\u5FA9\u5E30') {
+    ds3News('\u5B9F\u6226\u5FA9\u5E30\uFF01', '\u9577\u3044\u30EA\u30CF\u30D3\u30EA\u3092\u4E57\u308A\u8D8A\u3048\u3066\u623B\u3063\u3066\u304D\u305F', false, 78);
+  }
+  st.injuryRisk = Math.round(st.injuryRisk * 0.82 * 1000) / 1000;
+  if (player.alive && (s.age || 0) >= 33 && player.base < 60
+      && !DS3.modeForm[ds3StartMode(player)]) {
+    player.poor = (player.poor || 0) + 1;
+  }
+
+  /* --- \u30B8\u30F3\u30AF\u30B9\uFF08\u597D\u6210\u7E3E\u306E\u7FCC\u5E74\uFF09 --- */
+  var bigSeason = (s.war || 0) >= 3.2 || (s.awards || []).length >= 2
+    || (s.year === 1 && (s.war || 0) >= 2.2);
+  if (player.alive && bigSeason && Math.random() < 0.8) {
+    st.jinx = Math.round((2.2 + Math.min(2.6, Math.max(0, (s.war || 0) - 3) * 0.55)
+      + (s.year === 1 ? 0.8 : 0)) * 10) / 10;
+    st.jinxYear = year + 1;
+  }
+
+  /* --- \u30B9\u30E9\u30F3\u30D7\u306E\u7D99\u7D9A\u30FB\u767A\u75C7 --- */
+  if (st.slump > 0) {
+    st.slump--;
+    if (st.slump <= 0 || Math.random() < 0.35) {
+      if (st.slump > 0 || applied.slump) {
+        ds3News('\u30B9\u30E9\u30F3\u30D7\u8131\u51FA\uFF01', '\u672C\u6765\u306E\u611F\u899A\u3092\u53D6\u308A\u623B\u3057\u3064\u3064\u3042\u308B', false, 76);
+        s.events.push('\u30B9\u30E9\u30F3\u30D7\u3092\u8131\u3057\u3064\u3064\u3042\u308B');
+      }
+      st.slump = 0;
+      st.slumpLevel = 0;
+    }
+  } else if (player.alive && s.year >= 1) {
+    var slumpProb = DS3.slumpBase
+      + ((s.age || 0) >= 32 ? 0.03 : 0)
+      + ((s.war || 0) < 0 ? 0.04 : 0)
+      + (st.yips > 0 ? 0.03 : 0);
+    if (Math.random() < slumpProb) {
+      st.slumpLevel = Math.random() < 0.3 ? 2 : 1;
+      st.slump = st.slumpLevel >= 2 ? 2 : 1;
+      ds3News(st.slumpLevel >= 2 ? '\u6DF1\u523B\u306A\u30B9\u30E9\u30F3\u30D7' : '\u30B9\u30E9\u30F3\u30D7\u7A81\u5165',
+        '\u611F\u899A\u304C\u565B\u307F\u5408\u308F\u306A\u3044\u3002\u9078\u629E\u30A4\u30D9\u30F3\u30C8\u3067\u7ACB\u3066\u76F4\u305D\u3046', true, 84);
+    }
+  }
+
+  /* --- \u30A4\u30C3\u30D7\u30B9\u306E\u767A\u75C7\u30FB\u7D99\u7D9A\u30FB\u514B\u670D --- */
+  if (st.yips > 0) {
+    /* \u80FD\u529B\u306E\u4FB5\u98DF */
+    if (isPitP(player)) {
+      ds3DropSkill(player, player.twoWay ? 'pitch' : 'main', 1, 2);
+    } else {
+      ds3DropSkill(player, 'main', 3, 1);
+      ds3DropSkill(player, 'main', 6, 1);
+    }
+    if (Math.random() < 0.22) {
+      st.yips = 0;
+      ds3News('\u30A4\u30C3\u30D7\u30B9\u514B\u670D\uFF01', '\u6295\u3052\u308B\u611F\u899A\u3092\u53D6\u308A\u623B\u3057\u305F', false, 86);
+      s.events.push('\u30A4\u30C3\u30D7\u30B9\u3092\u514B\u670D\u3057\u305F');
+    } else {
+      st.yips++;
+    }
+  } else if (player.alive && s.year >= 1) {
+    var yipsProb = isPitP(player) ? DS3.yipsPit : DS3.yipsBat;
+    if (hasSpecial(player, 'walk_disease') || hasSpecial(player, 'throw_x')) {
+      yipsProb += 0.01;
+    }
+    if (st.slump > 0) yipsProb += 0.006;
+    if ((s.age || 0) >= 33) yipsProb += 0.004;
+    if (Math.random() < yipsProb) {
+      st.yips = 1;
+      ds3News('\u30A4\u30C3\u30D7\u30B9\u767A\u75C7',
+        isPitP(player) ? '\u5236\u7403\u304C\u7A81\u7136\u5D29\u308C\u59CB\u3081\u305F\u3002\u514B\u670D\u306E\u9053\u3092\u63A2\u305D\u3046'
+          : '\u9001\u7403\u304C\u601D\u3046\u3088\u3046\u306B\u3044\u304B\u306A\u304F\u306A\u3063\u305F\u3002\u514B\u670D\u306E\u9053\u3092\u63A2\u305D\u3046', true, 88);
+      s.events.push('\u30A4\u30C3\u30D7\u30B9\u3092\u767A\u75C7\u3057\u305F');
+    }
+  }
+  return s;
+};
+var origVeteranDs3 = veteranSurvivalProb;
+veteranSurvivalProb = function(player, s) {
+  var prob = origVeteranDs3(player, s);
+  var mul = DS3.modeVeteran[ds3StartMode(player)] || 1;
+  return Math.min(0.95, prob * mul);
+};
+DS.debug.ds3 = function() {
+  if (!p) return null;
+  ensureDs(p);
+  return {
+    params: DS3,
+    state: JSON.parse(JSON.stringify(ensureDs3(p))),
+    reds: p.ds.specials.filter(function(id) {
+      return SPECIAL_BY_ID[id] && SPECIAL_BY_ID[id].color === 'red';
+    }),
+    specials: p.ds.specials.slice()
+  };
+};
+
 /* ---------- \u691C\u8A3C\u7528 ---------- */
 DS.debug.ds2 = function() {
   if (!p) return null;
@@ -16574,6 +17236,522 @@ DS.debug.ds2ForceBunt = function(stance) {
   p.ds.buntStance = stance;
   renderCard();
   return stance;
+};
+
+/* ================================================================
+   ds4\uFF1A\u540D\u7403\u4F1A\u5230\u9054\u8005\u306E\u6307\u540D\u9806\u4F4D\u5206\u5E03\u306E\u662F\u6B63
+   - \u5230\u9054\u8005\u304C\u30C9\u30E91\u5927\u534A\u306B\u306A\u3089\u306A\u3044\u3088\u3046\u3001\u5F85\u9047\uFF08\u8D77\u7528\u512A\u9047\uFF09\u3067\u306F\u306A\u304F
+     \u300C\u6D3B\u8E8D\u3067\u304D\u308B\u53EF\u80FD\u6027\u305D\u306E\u3082\u306E\u300D\u3067\u8ABF\u6574\u3059\u308B\u3002
+   - \u96A0\u308C\u305F\u624D\u80FD\uFF1A\u7D20\u8CEA\uFF08pot\uFF09\u306F\u30B9\u30AB\u30A6\u30C8\u8A55\u4FA1\u3068\u5B8C\u5168\u306B\u306F\u4E00\u81F4\u3057\u306A\u3044\u3002
+     \u6307\u540D\u9806\u4F4D\u3068\u7121\u95A2\u4FC2\u306A\u624D\u80FD\u306E\u62BD\u9078\u3092\u6DF7\u305C\u3001\u4E0B\u4F4D\u6307\u540D\u30FB\u80B2\u6210\u3067\u3082
+     \u7A81\u51FA\u3057\u305F\u7D20\u8CEA\u306E\u9078\u624B\u304C\u4E00\u5B9A\u5272\u5408\u751F\u307E\u308C\u3001\u4E0A\u4F4D\u6307\u540D\u306E\u5927\u5916\u308C\u3082\u5897\u3048\u308B\u3002
+     \u7D20\u8CEA\u5168\u4F53\u306E\u5206\u5E03\uFF08\u5E73\u5747\u30FB\u5206\u6563\uFF09\u306F\u307B\u307C\u4FDD\u3064\u3002
+   - \u958B\u59CB\u30E2\u30FC\u30C9\u5DEE\u306F\u300C\u305D\u306E\u6307\u540D\u3092\u53D7\u3051\u308B\u3060\u3051\u306E\u624D\u80FD\u3092\u6301\u3063\u3066\u751F\u307E\u308C\u308B\u300D
+     \u62BD\u9078\uFF08modePot/modeBase\uFF09\u3067\u4F5C\u308A\u3001\u8D77\u7528\u30FB\u533B\u7642\u30FB\u5951\u7D04\u306E\u5F85\u9047\u88DC\u6B63\u306F
+     \u5FAE\u5C0F\u306B\u7559\u3081\u308B\uFF08DS3.modeForm \u7B49\uFF09\u3002
+   - \u5927\u5316\u3051\u7D4C\u8DEF\uFF1A\u4E8C\u8ECD\u7121\u53CC\u2192\u6607\u683C\uFF08\u65E2\u5B58\uFF09\u3001\u5B9F\u7E3E\u306B\u3088\u308B\u652F\u914D\u4E0B\u767B\u9332\u3001
+     \u899A\u9192\u30B7\u30FC\u30BA\u30F3\u3001\u9045\u54B2\u304D\u306E\u958B\u82B1\u3002\u80B2\u6210\u304B\u3089\u652F\u914D\u4E0B\u2192\u4E3B\u529B\u2192\u540D\u7403\u4F1A\u7D1A\u3001
+     MLB\u6311\u6226\u307E\u3067\u5230\u9054\u53EF\u80FD\u306A\u8A2D\u8A08\u3002
+   \u72B6\u614B\u306F p.ds.ds4 \u306B\u4FDD\u5B58\uFF08\u65E7\u30BB\u30FC\u30D6\u306F\u65E2\u5B9A\u5024\u3067\u88DC\u5B8C\u3001\u80FD\u529B\u306F\u4E0D\u5909\uFF09\u3002
+   ================================================================ */
+var DS4 = {
+  /* \u7D20\u8CEA\u306E\u3046\u3061\u6307\u540D\u9806\u4F4D\u3068\u9023\u52D5\u3059\u308B\u5272\u5408\uFF08\u6B8B\u308A\u306F\u7121\u95A2\u4FC2\u306A\u624D\u80FD\uFF09\u3002
+     \u5B9F\u30C7\u30FC\u30BF\u3067\u306F\u91CE\u624B\u306F1\u4F4D\u22522\u4F4D\u3068\u5E73\u5766\u3067\u3001\u6295\u624B\u306F1\u4F4D\u504F\u91CD\u304C\u6B8B\u308B\u305F\u3081\u3001
+     \u91CE\u624B\u307B\u3069\u5E73\u5766\u306B\u3001\u6295\u624B\u307B\u3069\u6307\u540D\u9806\u4F4D\u3068\u306E\u9023\u52D5\u3092\u6B8B\u3059\u3002 */
+  blendBat: 0.42, blendPit: 0.62, blendDual: 0.52,
+  potMean: 52,
+  baseBlend: 0.30,    /* \u521D\u671F\u80FD\u529B\u3078\u306E\u53CD\u6620\u7387\uFF08\u6398\u308A\u51FA\u3057\u7269\u306F\u4F38\u3073\u3057\u308D\u578B\uFF09 */
+  modePot: { main: 9.4, draft1: 7.4 },
+  modeBase: { main: 1.6, draft1: 1.5 }
+};
+function ensureDs4(player) {
+  if (!player || !player.ds) return null;
+  if (!player.ds.ds4 || typeof player.ds.ds4 !== 'object') {
+    player.ds.ds4 = {
+      hidden: 0, modePot: 0, breakthroughs: 0,
+      devOrigin: !!player.dev, promotedYear: 0, lateBloom: 0
+    };
+  }
+  return player.ds.ds4;
+}
+var origEnsureDsDs4 = ensureDs;
+ensureDs = function(player) {
+  var ds = origEnsureDsDs4(player);
+  if (player && ds) ensureDs4(player);
+  return ds;
+};
+/* \u6307\u540D\u9806\u4F4D\u3068\u7121\u95A2\u4FC2\u306A\u7D20\u8CEA\u306E\u62BD\u9078\uFF08\u539F\u5178\u306E\u7D20\u8CEA\u5206\u5E03\u3068\u540C\u3058\u5F62\uFF09 */
+function ds4DrawIndependentPot() {
+  var z = Math.random();
+  var range = z < 0.56 ? [34, 58] : z < 0.965 ? [48, 68]
+    : z < 0.9925 ? [65, 82] : z < 0.9983 ? [79, 92] : [93, 105];
+  var gauss = (Math.random() + Math.random() + Math.random()
+    + Math.random() + Math.random() + Math.random() - 3) * 1.4142;
+  return dsClamp(range[0] + Math.random() * (range[1] - range[0])
+    + gauss * 2, 32, 108);
+}
+var origCreateDs4 = E.create;
+E.create = function() {
+  var player = origCreateDs4.apply(null, arguments);
+  if (!player) return player;
+  ensureDs(player);
+  var st4 = ensureDs4(player);
+  if (player.foreign || !player.draftSlot) return player;
+  /* \u96A0\u308C\u305F\u624D\u80FD\uFF1A\u7D20\u8CEA\u3092\u6307\u540D\u9806\u4F4D\u3068\u7121\u95A2\u4FC2\u306A\u62BD\u9078\u3068\u6DF7\u305C\u308B\u3002
+     \u30B9\u30AB\u30A6\u30C8\u304C\u898B\u629C\u3051\u306A\u304B\u3063\u305F\u624D\u80FD\uFF08\u6398\u308A\u51FA\u3057\u7269\uFF09\u3068\u3001\u898B\u7ACB\u3066\u5012\u308C
+     \uFF08\u5927\u5916\u308C\uFF09\u306E\u4E21\u65B9\u5411\u304C\u5F37\u307E\u308B\u3002 */
+  var indep = ds4DrawIndependentPot();
+  var blend = player.twoWay ? DS4.blendDual
+    : player.role === '\u91CE\u624B' ? DS4.blendBat : DS4.blendPit;
+  /* \u9806\u4F4D\u5225\u306E\u898B\u7ACB\u3066\u306E\u5F53\u305F\u308A\u3084\u3059\u3055\uFF1A2\u301C3\u4F4D\u306F\u30B9\u30AB\u30A6\u30C8\u304C\u6700\u3082\u898B\u8AA4\u308A\u3084\u3059\u304F
+     \uFF08\u5927\u5316\u3051\u304C\u591A\u3044\uFF09\u3001\u80B2\u6210\u306F\u898B\u7ACB\u3066\u901A\u308A\u53B3\u3057\u3044\u3053\u3068\u304C\u591A\u3044\u3002
+     \u5B9F\u30C7\u30FC\u30BF\u306E\u5230\u9054\u8005\u5185\u8A33\uFF081\u4F4D\u7D044\u5272\u30FB2\u301C3\u4F4D\u7D043\u5272\u30FB4\u4F4D\u4EE5\u4E0B\u7D042\u5272\u30FB
+     \u80B2\u6210\u306F\u7A00\uFF09\u306B\u5BC4\u305B\u308B\u305F\u3081\u306E\u8ABF\u6574\u3002 */
+  var blendAdjByRound = { 1: 0.01, 2: -0.26, 3: -0.24, 4: 0.06,
+    5: 0.08, 6: 0.10, 7: 0.12 };
+  blend += player.dev ? 0.55
+    : (blendAdjByRound[Math.min(7, player.draftSlot.round)] || 0);
+  blend = dsClamp(blend, 0.22, 0.85);
+  /* \u5206\u6563\u3092\u4FDD\u3064\u3088\u3046\u62E1\u5927\u3059\u308B\uFF08\u7D20\u8CEA\u5168\u4F53\u306E\u5206\u5E03\u306F\u307B\u307C\u4E0D\u5909\u3067\u3001
+     \u6307\u540D\u9806\u4F4D\u3068\u306E\u76F8\u95A2\u3060\u3051\u3092\u5F31\u3081\u308B\uFF09 */
+  var scale = 1 / Math.sqrt(blend * blend + (1 - blend) * (1 - blend));
+  var blended = DS4.potMean
+    + (blend * player.pot + (1 - blend) * indep - DS4.potMean) * scale;
+  var hidden = blended - player.pot;
+  var mode = player.careerMode
+    || (player.ds && player.ds.startMode) || 'draft';
+  var modePot = DS4.modePot[mode] || 0;
+  var modeBase = DS4.modeBase[mode] || 0;
+  player.pot = dsClamp(blended + modePot, 32, 108);
+  var baseDelta = hidden * 0.59 * DS4.baseBlend + modeBase;
+  if (baseDelta) {
+    player.base = dsClamp(player.base + baseDelta, 12, 95);
+    player.initialBase = player.base;
+    var skillAdd = Math.round(baseDelta);
+    if (skillAdd) {
+      player.skills = player.skills.map(function(v, i) {
+        return (i === 5 || i === 8) ? v : dsClamp(v + skillAdd, 15, 99);
+      });
+      if (player.pitchSkills) {
+        player.pitchSkills = player.pitchSkills.map(function(v, i) {
+          return (i === 5 || i === 8) ? v : dsClamp(v + skillAdd, 15, 99);
+        });
+        player.pitchSkill = player.pitchSkills.slice(0, 7)
+          .reduce(function(a, b) { return a + b; }, 0) / 7;
+      }
+    }
+  }
+  st4.hidden = Math.round(hidden * 10) / 10;
+  st4.modePot = modePot;
+  st4.devOrigin = !!player.dev;
+  /* \u30B9\u30AB\u30A6\u30C8\u7B54\u3048\u5408\u308F\u305B\uFF08\u6398\u308A\u51FA\u3057\u7269\uFF0F\u5927\u5916\u308C\uFF09\u3092\u5B9F\u969B\u306E\u521D\u671F\u80FD\u529B\u3067\u5224\u5B9A\u3057\u76F4\u3059 */
+  var prof = player.ds.profile;
+  if (prof && prof.expectedBase != null) {
+    var gap = player.initialBase - prof.expectedBase;
+    var round = player.draftSlot ? player.draftSlot.round : 0;
+    prof.gap = Math.round(gap * 10) / 10;
+    prof.gapKind = (!player.dev && round <= 2 && gap <= -7.5) ? 'bust'
+      : ((player.dev || round >= 4) && gap >= 7.5) ? 'steal' : null;
+  }
+  /* \u5F97\u610F\u30FB\u82E6\u624B\u306F\u96A0\u308C\u305F\u624D\u80FD\u8FBC\u307F\u306E\u7D20\u8CEA\u3067\u5F15\u304D\u76F4\u3059 */
+  player.ds.talent = {};
+  ensureTalent(player);
+  return player;
+};
+
+/* ---------- \u5927\u5316\u3051\u7D4C\u8DEF\uFF08\u5B9F\u7E3E\u3067\u6A5F\u4F1A\u3092\u63B4\u3080\uFF09 ---------- */
+var origSeasonDs4 = E.season;
+E.season = function(player) {
+  var s = origSeasonDs4(player);
+  if (!s || player !== p) return s;
+  ensureDs(player);
+  var st4 = ensureDs4(player);
+  if (!st4) return s;
+  var farm = null;
+  try { farm = farmStats(player, s); } catch (e) { farm = null; }
+  /* \u539F\u5178\u306E\u652F\u914D\u4E0B\u767B\u9332\u3092\u8A18\u9332 */
+  if (st4.devOrigin && !st4.promotedYear && !player.dev
+      && s.events && s.events.some(function(e) {
+        return String(e).indexOf('\u652F\u914D\u4E0B\u767B\u9332') >= 0;
+      })) {
+    st4.promotedYear = s.year;
+  }
+  /* \u5B9F\u7E3E\u306B\u3088\u308B\u652F\u914D\u4E0B\u767B\u9332\uFF1A\u4E8C\u8ECD\u3067\u5727\u5012\u3059\u308C\u3070\u3001\u6307\u540D\u9806\u4F4D\u306B\u95A2\u4FC2\u306A\u304F
+     \u652F\u914D\u4E0B\u306E\u5E2D\u3092\u63B4\u3081\u308B\uFF08\u80B2\u6210\u51FA\u8EAB\u306E\u30B9\u30BF\u30FC\u3078\u306E\u9053\uFF09 */
+  if (player.alive && player.dev && player.league === 'NPB') {
+    var score = player.base + (farm && farm.dominant ? 7 : 0)
+      + Math.max(0, s.war || 0) * 2;
+    var promoProb = dsClamp((score - 54) * 0.03, 0, 0.55);
+    if (Math.random() < promoProb) {
+      player.dev = false;
+      player.yearsDev = 0;
+      player.salary = Math.max(player.salary || 0,
+        550 + Math.round(player.base * 8));
+      st4.promotedYear = s.year;
+      s.events.push('\u652F\u914D\u4E0B\u767B\u9332\uFF01\u4E8C\u8ECD\u3067\u306E\u5B9F\u7E3E\u304C\u8A8D\u3081\u3089\u308C\u3001\u80CC\u756A\u53F7\u3082\u5909\u308F\u3063\u305F');
+      ds3News('\u652F\u914D\u4E0B\u767B\u9332\uFF01',
+        '\u80B2\u6210\u304B\u3089\u5B9F\u529B\u3067\u652F\u914D\u4E0B\u306E\u5E2D\u3092\u63B4\u3093\u3060\u3002\u3053\u3053\u304B\u3089\u304C\u672C\u756A\u3060', false, 92);
+    }
+  }
+  /* \u899A\u9192\u30B7\u30FC\u30BA\u30F3\uFF1A\u7D20\u8CEA\u3068\u73FE\u5728\u306E\u80FD\u529B\u306B\u5DEE\u304C\u3042\u308B\u9078\u624B\u306F\u3001\u3042\u308B\u5E74\u3092\u5883\u306B
+     \u4E00\u6C17\u306B\u5316\u3051\u308B\u3053\u3068\u304C\u3042\u308B\u3002\u4E0B\u4F4D\u6307\u540D\u30FB\u80B2\u6210\u306E\u6398\u308A\u51FA\u3057\u7269\u307B\u3069\u8D77\u304D\u3084\u3059\u3044 */
+  if (player.alive && s.year >= 2 && (s.age || 0) <= 32) {
+    var gapPot = player.pot - player.base;
+    var awakeProb = dsClamp((gapPot - 9) * 0.006, 0, 0.10)
+      + (farm && farm.dominant ? 0.03 : 0);
+    /* \u5927\u5316\u3051\u306F\u652F\u914D\u4E0B2\u4F4D\u4EE5\u964D\u3067\u7279\u306B\u8D77\u304D\u308B\uFF08\u5B9F\u7E3E\u3067\u63B4\u3080\u9053\u306E\u4E3B\u5F79\uFF09 */
+    if (player.draftSlot && !player.foreign) {
+      var awakeMul = player.dev ? 0.45
+        : player.draftSlot.round === 1 ? 0.7
+        : player.draftSlot.round <= 3 ? 1.5 : 0.85;
+      awakeProb *= awakeMul;
+    }
+    if (st4.breakthroughs >= 3) awakeProb *= 0.4;
+    if (awakeProb > 0 && Math.random() < awakeProb) {
+      st4.breakthroughs++;
+      player.base = dsClamp(player.base + 2.2, 12, 105);
+      player.pot = dsClamp(player.pot + 1.5, 32, 108);
+      player.skills = player.skills.map(function(v, i) {
+        return (i === 5 || i === 8) ? v : dsClamp(v + 2, 10, 99);
+      });
+      if (player.pitchSkills) {
+        player.pitchSkills = player.pitchSkills.map(function(v, i) {
+          return (i === 5 || i === 8) ? v : dsClamp(v + 2, 10, 99);
+        });
+        player.pitchSkill = player.pitchSkills.slice(0, 7)
+          .reduce(function(a, b) { return a + b; }, 0) / 7;
+      }
+      s.events.push('\u899A\u9192\uFF01\u4F55\u304B\u3092\u63B4\u307F\u3001\u80FD\u529B\u304C\u4E00\u6C17\u306B\u4F38\u3073\u305F\u30B7\u30FC\u30BA\u30F3');
+      ds3News('\u899A\u9192\uFF01\uFF01',
+        '\u7720\u3063\u3066\u3044\u305F\u624D\u80FD\u304C\u958B\u82B1\u3057\u305F\u3002\u6307\u540D\u9806\u4F4D\u306F\u95A2\u4FC2\u306A\u3044', false, 90);
+    }
+  }
+  /* \u9045\u54B2\u304D\u306E\u958B\u82B1\uFF1A\u6669\u6210\u578B\u306F30\u4EE3\u3067\u7D20\u8CEA\u306E\u5929\u4E95\u304C\u5C11\u3057\u4E0A\u304C\u308B\u3053\u3068\u304C\u3042\u308B */
+  if (player.alive && !st4.lateBloom && (s.age || 0) >= 30
+      && player.base >= 58) {
+    var prof4 = ensureProfile(player);
+    if (prof4 && (prof4.growthType === 'late'
+        || prof4.growthType === 'superLate')
+        && Math.random() < 0.35) {
+      st4.lateBloom = s.year;
+      player.pot = dsClamp(player.pot + 2, 32, 108);
+      s.events.push('\u9045\u54B2\u304D\u306E\u958B\u82B1\uFF1A30\u4EE3\u3067\u307E\u3060\u4F38\u3073\u3057\u308D\u304C\u5E83\u304C\u3063\u305F');
+      ds3News('\u9045\u54B2\u304D\u306E\u958B\u82B1',
+        '\u5E74\u9F62\u3092\u91CD\u306D\u3066\u3001\u306A\u304A\u5168\u76DB\u671F\u3078\u5411\u304B\u3063\u3066\u3044\u308B', false, 84);
+    }
+  }
+  return s;
+};
+DS.debug.ds4 = function() {
+  if (!p) return null;
+  ensureDs(p);
+  return {
+    params: DS4,
+    state: JSON.parse(JSON.stringify(ensureDs4(p))),
+    pot: p.pot, base: p.base, dev: p.dev,
+    draft: p.initialDraft || p.draft
+  };
+};
+
+/* ================================================================
+   ds5\uFF1A\u6295\u624B\uFF0F\u91CE\u624B\u306E\u5272\u5408\u3092\u63C3\u3048\u3001\u5185\u8A33\u3092\u5B9F\u30C7\u30FC\u30BF\u3078\u5BC4\u305B\u308B\u8ABF\u6574
+   - \u512A\u5148\u9806\u4F4D\uFF08\u672C\u4EBA\u306E\u6307\u5B9A\uFF09: \u6295\u624B\u3068\u91CE\u624B\u5168\u4F53\u306E\u5272\u5408 \uFF1E \u5168\u4F53\u306E
+     \u540D\u7403\u4F1A\u7387\uFF08\u901A\u5E380.5%\uFF0F\u652F\u914D\u4E0B\u78BA\u5B9A3%\uFF0F\u30C9\u30E91 5.5%\uFF09\uFF1E
+     \u6307\u540D\u9806\u4F4D\u5185\u8A33\u306E\u5B9F\u30C7\u30FC\u30BF\u5BC4\u305B\u3002
+   - \u73FE\u5B9F\u306E\u540D\u7403\u4F1A\u5230\u9054\u8005\u306F\u91CE\u624B39\u4EBA\u30FB\u6295\u624B21\u4EBA\uFF08\u6295\u624B35%\uFF09\u3060\u304C\u3001
+     2\u4F4D\u4EE5\u4E0B\u306E\u6307\u540D\u3067\u3082\u5E0C\u671B\u304C\u6301\u3066\u308B\u3088\u3046\u3001\u6295\u624B\u306E\u6BBF\u5802\u5165\u308A\u30FB
+     \u540D\u7403\u4F1A\u7387\u306F\u73FE\u5B9F\u3088\u308A\u5C11\u3057\u9AD8\u3081\u306B\u8A2D\u5B9A\u3057\u3001\u5230\u9054\u8005\u306E\u6295\u624B\uFF0F\u91CE\u624B
+     \u69CB\u6210\u3092\u6982\u306D\u534A\u3005\u306B\u3059\u308B\u3002\u540D\u7403\u4F1A\u30FB\u6BBF\u5802\u306E\u5230\u9054\u57FA\u6E96\u305D\u306E\u3082\u306E\u3068
+     \u91D1\u7279\u5E0C\u5C11\u5EA6\u306F\u4E0D\u5909\u3002
+   - \u6295\u624B\u5074\u306E\u30EC\u30D0\u30FC: 200\u52DD\uFF0F250\u30BB\u30FC\u30D6\u3078\u5C4A\u304F\u305F\u3081\u306E\u52DD\u3061\u661F\u30FB
+     \u30BB\u30FC\u30D6\u6A5F\u4F1A\u306E\u914D\u5206\uFF08\u30B7\u30FC\u30BA\u30F3\u80FD\u529B\u3078\u306E\u5C0F\u3055\u306A\u4E0A\u4E57\u305B\uFF09\u3001\u602A\u6211\u306E
+     \u8D77\u304D\u306B\u304F\u3055\u3001\u8870\u3048\u306E\u7DE9\u3084\u304B\u3055\u3001\u30D9\u30C6\u30E9\u30F3\u306E\u73FE\u5F79\u7D99\u7D9A\u3001\u5165\u56E3\u6642\u306E
+     \u7D20\u8CEA\u3002\u91CE\u624B\u5074\u306F\u5168\u4F53\u7387\u3092\u4FDD\u3064\u305F\u3081\u5FAE\u8ABF\u6574\uFF08\u4E0B\u4F4D\u6307\u540D\u307B\u3069\u5C11\u3057
+     \u53B3\u3057\u304F\u30012\u301C3\u4F4D\u306F\u5927\u5316\u3051\u306E\u4F59\u5730\u3092\u6B8B\u3059\uFF09\u3002
+   - \u6307\u540D\u9806\u4F4D\u5185\u8A33: \u5B9F\u30C7\u30FC\u30BF\uFF08\u540D\u7403\u4F1A 1\u4F4D41.7%\uFF0F2\u301C3\u4F4D35%\uFF0F
+     4\u4F4D\u4EE5\u4E0B20%\uFF0F\u80B2\u6210\u306F\u5236\u5EA6\u958B\u59CB\u304C\u65B0\u3057\u304F\u672A\u5230\u9054\u3001\u6BBF\u5802 1\u4F4D48.3%\u3001
+     \u9996\u4F4D\u6253\u8005 1\u4F4D38.2%\uFF0F\u80B2\u62102.9%\uFF09\u3078\u5BC4\u305B\u308B\u305F\u3081\u30012\u301C3\u4F4D\u306E\u7D20\u8CEA
+     \u4E0A\u4E57\u305B\u3092\u539A\u304F\u3057\u30014\u4F4D\u4EE5\u4E0B\u30FB\u80B2\u6210\u306E\u91CE\u624B\u306F\u5C11\u3057\u6291\u3048\u308B\u3002\u305F\u3060\u3057
+     \u30C9\u30E92\u4EE5\u964D\u30FB\u80B2\u6210\u304B\u3089\u306E\u5230\u9054\u7D4C\u8DEF\uFF08\u96A0\u308C\u305F\u624D\u80FD\u30FB\u899A\u9192\u30FB\u9045\u54B2\u304D\u30FB
+     \u652F\u914D\u4E0B\u767B\u9332\uFF09\u306F\u7DAD\u6301\u3057\u3001\u5F85\u9047\u88DC\u6B63\u306F\u5FAE\u5C0F\u306E\u307E\u307E\u3002
+   \u72B6\u614B\u306F p.ds.ds5 \u306B\u4FDD\u5B58\uFF08\u65E7\u30BB\u30FC\u30D6\u306F\u65E2\u5B9A\u5024\u3067\u88DC\u5B8C\u3057\u3001\u65E2\u5B58\u9078\u624B\u306E
+   \u80FD\u529B\u30FB\u7D20\u8CEA\u306F\u66F8\u304D\u63DB\u3048\u306A\u3044\u3002\u30B7\u30FC\u30BA\u30F3\u88DC\u6B63\u306E\u307F\u4ECA\u5F8C\u3078\u9069\u7528\uFF09\u3002
+   - ds7 \u5FAE\u8ABF\u6574\uFF082026-12-13\uFF09: \u901A\u5E3840,000\u4EBA\u751F\u3067\u540D\u7403\u4F1A\u5230\u9054\u8005\u306E
+     \u6295\u624B\u69CB\u6210\u304C58.5%\uFF08\u76F4\u524D40,000\u4EBA\u751F\u3068\u306E\u5408\u7B97\u3067\u308256.7%\uFF09\u3068
+     \u6295\u624B\u5BC4\u308A\u904E\u304E\u305F\u305F\u3081\u3001\u76EE\u6A19\u3092\u6295\u624B55%\u4EE5\u4E0B\u30FB\u91CE\u624B45%\u4EE5\u4E0A
+     \uFF08\u76EE\u5B8950\u301C55\u5BFE45\u301C50\uFF09\u306B\u7F6E\u304D\u3001\u6295\u624B\u5074\u306E\u7518\u3055\u3092\u300C\u307B\u3093\u306E
+     \u5C11\u3057\u300D\u306B\u623B\u3057\u3066\u91CE\u624B\u5074\u3092\u5C11\u3057\u4E0A\u3052\u305F\u3002200\u52DD\u306F\u5C11\u3057\u76EE\u6307\u3057
+     \u306B\u304F\u3044\u305F\u3081\u3001\u6295\u624B\u306E\u540D\u7403\u4F1A\u30FB\u6BBF\u5802\u5165\u308A\u7387\u3092\u73FE\u5B9F\u3088\u308A\u307B\u3093\u306E
+     \u5C11\u3057\u9AD8\u3081\u306B\u3059\u308B\u65B9\u91DD\u81EA\u4F53\u306F\u7DAD\u6301\u3059\u308B\u3002\u5168\u4F53\u306E\u540D\u7403\u4F1A\u7387
+     \uFF08\u901A\u5E380.5%\uFF0F\u652F\u914D\u4E0B\u78BA\u5B9A3%\uFF0F\u30C9\u30E91 5.5%\uFF09\u3001\u80B2\u6210\u30B7\u30A7\u30A2
+     \uFF08\u540D\u7403\u4F1A3\u301C4%\u30015\u301C6%\u8A31\u5BB9\uFF09\u3068\u30BF\u30A4\u30C8\u30EB\u80B2\u6210\u5360\u67096\u301C8%\u306F
+     \u7DAD\u6301\u3059\u308B\uFF08\u80B2\u6210\u7D20\u8CEA pitPotDev/batPotDev \u3068 ds6 \u306F\u4E0D\u5909\uFF09\u3002
+   ================================================================ */
+var DS5 = {
+  /* \u5165\u56E3\u6642\u306E\u7D20\u8CEA\u4E0A\u4E57\u305B\uFF08\u9806\u4F4D\u5225\uFF09\u3002\u6295\u624B\u306F\u5168\u9806\u4F4D\u3067\u307B\u3093\u306E\u5C11\u3057\u7518\u304F\u3001
+     2\u301C3\u4F4D\u3092\u6700\u3082\u539A\u304F\u3059\u308B\u3002\u91CE\u624B\u306F2\u301C3\u4F4D\u306E\u307F\u539A\u304F\u30014\u4F4D\u4EE5\u4E0B\u3068
+     \u80B2\u6210\u306F\u5B9F\u30C7\u30FC\u30BF\u5185\u8A33\u3078\u5BC4\u305B\u308B\u305F\u3081\u5C11\u3057\u6291\u3048\u308B\u3002 */
+  pitPot: { 1: 1.55, 2: 3.45, 3: 3.25, 4: 0.65, 5: 0.45, 6: 0.25, 7: 0.05 },
+  pitPotDev: -4.0,
+  batPot: { 1: 1.05, 2: 1.95, 3: 1.75, 4: -1.85, 5: -2.05, 6: -2.25, 7: -2.45 },
+  batPotDev: -7.0,
+  dualPot: 0.2,
+  foreignPitPot: 2.4, foreignBatPot: -0.2,
+  baseShare: 0.35,       /* \u7D20\u8CEA\u4E0A\u4E57\u305B\u306E\u3046\u3061\u521D\u671F\u80FD\u529B\u3078\u53CD\u6620\u3059\u308B\u5272\u5408 */
+  /* \u30B7\u30FC\u30BA\u30F3\u80FD\u529B\u3078\u306E\u4E0A\u4E57\u305B\uFF08\u52DD\u3061\u661F\u30FB\u30BB\u30FC\u30D6\u6A5F\u4F1A\u306E\u914D\u5206\u306B\u76F8\u5F53\uFF09\u3002
+     \u6295\u624B\u306F\u307B\u3093\u306E\u5C11\u3057\u7518\u304F\u3001\u91CE\u624B\u306F\u5168\u4F53\u7387\u7DAD\u6301\u306E\u305F\u3081\u50C5\u304B\u306B\u6291\u3048\u308B\u3002 */
+  pitForm: 0.28, batForm: -0.10, dualForm: 0.05,
+  /* \u602A\u6211\u306E\u8D77\u304D\u306B\u304F\u3055\uFF08choice.health \u3078\u306E\u52A0\u7B97\u3002+0.01\u3067\u6545\u969C\u7387\u7D04-1pt\uFF09 */
+  pitHealth: 0.007, batHealth: -0.001, dualHealth: 0.002,
+  /* \u8870\u3048\u901F\u5EA6\u4FC2\u6570\u3078\u306E\u500D\u7387\uFF08<1\u3067\u8870\u3048\u304C\u7DE9\u3084\u304B\uFF09 */
+  pitDecline: 0.97, batDecline: 1.01, dualDecline: 0.99,
+  /* \u30D9\u30C6\u30E9\u30F3\u73FE\u5F79\u7D9A\u884C\u5224\u5B9A\u3078\u306E\u500D\u7387 */
+  pitVeteran: 1.08, batVeteran: 0.98, dualVeteran: 1.02,
+  /* \u80B2\u6210\u51FA\u8EAB\u30B7\u30A7\u30A2\u306E\u5FAE\u8ABF\u6574\uFF082026-12-13\uFF09\u3002
+     \u518D\u6E2C\u5B9A\uFF08\u901A\u5E3840,000\u4EBA\u751F\u00D72\u56DE\uFF09\u3067\u306F\u540D\u7403\u4F1A\u5230\u9054\u8005\u306B\u5360\u3081\u308B
+     \u80B2\u6210\u51FA\u8EAB\u304C\u7D047.4%\u3068\u3001\u524D\u56DE\u5831\u544A\u306E0.8%\uFF0820,000\u4EBA\u751F\u30671\u4EBA\uFF09
+     \u3088\u308A\u9AD8\u304B\u3063\u305F\u3002\u5E0C\u671B\u6C34\u6E961\u301C3%\uFF08\u4E2D\u5FC32\u301C3%\uFF09\u3078\u5BC4\u305B\u308B\u305F\u3081\u3001
+     \u80B2\u6210\u306E\u5927\u5316\u3051\u7D4C\u8DEF\uFF08\u96A0\u308C\u305F\u624D\u80FD\u306E\u5206\u6563\u30FB\u7D20\u8CEA\u30FB\u899A\u9192\u30FB\u652F\u914D\u4E0B
+     \u767B\u9332\u30FB\u80B2\u6210\u306E\u58C1\uFF09\u3092\u5C11\u3057\u6291\u3048\u308B\u3002\u5F85\u9047\u88DC\u6B63\u306F\u5FAE\u5C0F\u306E\u307E\u307E\u3001
+     \u652F\u914D\u4E0B\u767B\u9332\u2192\u4E3B\u529B\u2192\u540D\u7403\u4F1A\u306E\u9053\u81EA\u4F53\u306F\u6B8B\u3059\u3002\u30BF\u30A4\u30C8\u30EB\u306E
+     \u80B2\u6210\u5360\u6709\uFF08\u7D048%\uFF09\u30823\u301C5%\u65B9\u5411\u3078\u4E0B\u304C\u308B\u3053\u3068\u3092\u72D9\u3046\u3002
+     \u305D\u306E\u5F8C ds6 \u3067\u5358\u5E74\u30D6\u30EC\u30A4\u30AF\u3092\u5F37\u3081\u305F\u5206\u3001\u9577\u671F\u306E\u7A4D\u307F\u4E0A\u3052
+     \uFF08\u540D\u7403\u4F1A\u30B7\u30A7\u30A23\u301C4%\u76EE\u6A19\uFF09\u3078\u5BC4\u305B\u306A\u3044\u3088\u3046\u3001\u80B2\u6210\u51FA\u8EAB\u306E
+     \u8870\u3048\u3092\u5C11\u3057\u901F\u304F\u30FB\u30D9\u30C6\u30E9\u30F3\u7D99\u7D9A\u3092\u5C11\u3057\u53B3\u3057\u304F\u3057\u305F
+     \uFF08devDecline 1.12 / devVeteran 0.85\uFF09\u3002 */
+  devDecline: 1.12, devVeteran: 0.85
+};
+function ds5Group(player) {
+  return player.twoWay ? 'dual'
+    : player.role === '\u91CE\u624B' ? 'bat' : 'pit';
+}
+function ensureDs5(player) {
+  if (!player || !player.ds) return null;
+  if (!player.ds.ds5 || typeof player.ds.ds5 !== 'object') {
+    player.ds.ds5 = { potApplied: 0, group: ds5Group(player) };
+  }
+  return player.ds.ds5;
+}
+var origEnsureDsDs5 = ensureDs;
+ensureDs = function(player) {
+  var ds = origEnsureDsDs5(player);
+  if (player && ds) ensureDs5(player);
+  return ds;
+};
+var origCreateDs5 = E.create;
+E.create = function() {
+  var player = origCreateDs5.apply(null, arguments);
+  if (!player) return player;
+  ensureDs(player);
+  var st5 = ensureDs5(player);
+  var group = ds5Group(player);
+  var potDelta = 0;
+  if (group === 'dual') potDelta = DS5.dualPot;
+  else if (player.foreign || !player.draftSlot) {
+    potDelta = group === 'pit' ? DS5.foreignPitPot : DS5.foreignBatPot;
+  } else if (player.dev) {
+    potDelta = group === 'pit' ? DS5.pitPotDev : DS5.batPotDev;
+  } else {
+    var round = Math.min(7, player.draftSlot.round);
+    potDelta = group === 'pit'
+      ? (DS5.pitPot[round] || 0) : (DS5.batPot[round] || 0);
+  }
+  if (potDelta) {
+    player.pot = dsClamp(player.pot + potDelta, 32, 108);
+    var baseDelta = potDelta * DS5.baseShare;
+    player.base = dsClamp(player.base + baseDelta, 12, 95);
+    player.initialBase = player.base;
+    var skillAdd = Math.round(baseDelta);
+    if (skillAdd) {
+      player.skills = player.skills.map(function(v, i) {
+        return (i === 5 || i === 8) ? v : dsClamp(v + skillAdd, 15, 99);
+      });
+      if (player.pitchSkills) {
+        player.pitchSkills = player.pitchSkills.map(function(v, i) {
+          return (i === 5 || i === 8) ? v : dsClamp(v + skillAdd, 15, 99);
+        });
+        player.pitchSkill = player.pitchSkills.slice(0, 7)
+          .reduce(function(a, b) { return a + b; }, 0) / 7;
+      }
+    }
+  }
+  /* \u8870\u3048\u306E\u7DE9\u3084\u304B\u3055: \u6295\u624B\u306F\u73FE\u5F79\u3092\u9577\u304F\u4FDD\u3061\u3084\u3059\u304F\u3059\u308B */
+  var prof5 = ensureProfile(player);
+  if (prof5 && prof5.declineFactor != null) {
+    var declineMul = group === 'pit' ? DS5.pitDecline
+      : group === 'dual' ? DS5.dualDecline : DS5.batDecline;
+    if (player.dev) declineMul *= DS5.devDecline;
+    prof5.declineFactor = Math.round(
+      dsClamp(prof5.declineFactor * declineMul, 0.26, 2) * 100) / 100;
+  }
+  st5.potApplied = Math.round(potDelta * 10) / 10;
+  st5.group = group;
+  /* \u5F97\u610F\u30FB\u82E6\u624B\u306F\u8ABF\u6574\u5F8C\u306E\u7D20\u8CEA\u3067\u5F15\u304D\u76F4\u3059 */
+  player.ds.talent = {};
+  ensureTalent(player);
+  return player;
+};
+var origSeasonDs5 = E.season;
+E.season = function(player) {
+  if (player !== p) return origSeasonDs5(player);
+  ensureDs(player);
+  ensureDs5(player);
+  if (player.alive && !player.growthPending) E.growthStage(player);
+  var g = player.growthPending;
+  if (g && !g.ds5SeasonApplied) {
+    g.ds5SeasonApplied = true;
+    g.choice = g.choice || {};
+    var group = ds5Group(player);
+    var form = group === 'pit' ? DS5.pitForm
+      : group === 'dual' ? DS5.dualForm : DS5.batForm;
+    var health = group === 'pit' ? DS5.pitHealth
+      : group === 'dual' ? DS5.dualHealth : DS5.batHealth;
+    g.choice.form = (g.choice.form || 0) + form;
+    g.choice.health = (g.choice.health || 0) + health;
+  }
+  return origSeasonDs5(player);
+};
+var origVeteranDs5 = veteranSurvivalProb;
+veteranSurvivalProb = function(player, s) {
+  var prob = origVeteranDs5(player, s);
+  var group = ds5Group(player);
+  var mul = group === 'pit' ? DS5.pitVeteran
+    : group === 'dual' ? DS5.dualVeteran : DS5.batVeteran;
+  if (player.ds && player.ds.ds4 && player.ds.ds4.devOrigin) {
+    mul *= DS5.devVeteran;
+  }
+  return Math.min(0.95, prob * mul);
+};
+DS.debug.ds5 = function() {
+  if (!p) return null;
+  ensureDs(p);
+  return {
+    params: DS5,
+    state: JSON.parse(JSON.stringify(ensureDs5(p))),
+    pot: p.pot, base: p.base, group: ds5Group(p)
+  };
+};
+
+/* ================================================================
+   ds6\uFF1A\u80B2\u6210\u51FA\u8EAB\u306E\u5358\u5E74\u30D6\u30EC\u30A4\u30AF\uFF08\u30BF\u30A4\u30C8\u30EB\u5360\u67096\u301C8%\u3078\u306E\u8ABF\u6574\uFF09
+   - \u76EE\u6A19\u66F4\u65B0\uFF082026-12-13\uFF09: \u540D\u7403\u4F1A\u5230\u9054\u8005\u306B\u5360\u3081\u308B\u80B2\u6210\u51FA\u8EAB
+     \u30B7\u30A7\u30A2\u306F3\u301C4%\uFF085\u301C6%\u3082\u8A31\u5BB9\uFF09\u3067\u73FE\u72B63.1%\u304C\u76EE\u6A19\u5185\u306E\u305F\u3081
+     \u5927\u304D\u304F\u52D5\u304B\u3055\u305A\u3001\u4E3B\u8981\u30BF\u30A4\u30C8\u30EB\u53D7\u8CDE\uFF08\u56DE\u6570\uFF09\u306B\u5360\u3081\u308B\u80B2\u6210
+     \u51FA\u8EAB\u30B7\u30A7\u30A2\u3092\u73FE\u72B63.6%\u304B\u30896\u301C8%\u3078\u4E0A\u3052\u308B\u306E\u304C\u4E3B\u773C\u3002
+   - \u73FE\u5B9F\u306E\u69CB\u9020\u306B\u5408\u308F\u305B\u308B: \u5358\u5E74\u30BF\u30A4\u30C8\u30EB\u306F\u80B2\u6210\u51FA\u8EAB\u3067\u3082\u5C4A\u304D
+     \u3084\u3059\u3044\u304C\u3001\u901A\u7B97\u8A18\u9332\uFF08\u540D\u7403\u4F1A\uFF09\u306F\u9577\u304F\u4E3B\u529B\u3067\u5C45\u7D9A\u3051\u308B\u5FC5\u8981\u304C
+     \u3042\u308B\u305F\u3081\u80B2\u6210\u30B7\u30A7\u30A2\u306F\u4F4E\u3081\u306B\u306A\u308B\u3002\u305D\u3053\u3067\u6052\u5E38\u7684\u306A\u7D20\u8CEA\u30FB
+     \u80FD\u529B\u306F\u4E0A\u3052\u305A\u3001\u80B2\u6210\u51FA\u8EAB\u304C\u652F\u914D\u4E0B\u306E\u5E2D\u3092\u63B4\u3093\u3060\u5F8C\u306E\u300C\u5358\u5E74
+     \u30D6\u30EC\u30A4\u30AF\u300D\uFF08\u899A\u9192\u30B7\u30FC\u30BA\u30F3\u306E\u5358\u5E74\u7248\u3001\u6551\u63F4\u30FB\u4EE3\u8D70\u7B49\u306E\u5C02\u9580\u8077
+     \u3067\u306E\u9802\u70B9\u3001\u9045\u54B2\u304D\u306E\u5358\u5E74\u7206\u767A\uFF09\u3060\u3051\u3092\u5F37\u3081\u308B\u3002
+   - \u5B9F\u88C5: \u305D\u306E\u5E74\u3060\u3051\u306E\u8ABF\u5B50\uFF08choice.form\uFF09\u3078\u5927\u304D\u306A\u4E0A\u4E57\u305B\u3092
+     \u5165\u308C\u3001\u7FCC\u5E74\u306F\u53CD\u52D5\u3067\u5C11\u3057\u843D\u3068\u3059\u3002\u56DE\u6570\u4E0A\u9650\u3068\u30AF\u30FC\u30EB\u30C0\u30A6\u30F3\u3067
+     \u9577\u671F\u306E\u7A4D\u307F\u4E0A\u3052\uFF08\u540D\u7403\u4F1A\uFF09\u3078\u306E\u5BC4\u4E0E\u3092\u6291\u3048\u308B\u3002\u5168\u4F53\u306E\u540D\u7403\u4F1A
+     \u7387\u3068\u6295\u624B\u30FB\u91CE\u624B\u69CB\u6210\uFF08\u6700\u512A\u5148\uFF09\u306F\u7DAD\u6301\u3059\u308B\u3002
+   \u72B6\u614B\u306F p.ds.ds6 \u306B\u4FDD\u5B58\uFF08\u65E7\u30BB\u30FC\u30D6\u306F\u65E2\u5B9A\u5024\u3067\u88DC\u5B8C\uFF09\u3002
+   ================================================================ */
+var DS6 = {
+  minBase: 47,          /* \u30D6\u30EC\u30A4\u30AF\u62BD\u9078\u306B\u5165\u308B\u6700\u4F4E\u80FD\u529B */
+  probBase: 0.34,       /* \u80FD\u529B55\u3067\u306E\u57FA\u790E\u78BA\u7387 */
+  probPerBase: 0.024,   /* \u80FD\u529B1\u3042\u305F\u308A\u306E\u78BA\u7387\u52A0\u7B97 */
+  probCap: 0.65,
+  devProbMul: 0.55,     /* \u80B2\u6210\u5951\u7D04\u4E2D\u306E\u767A\u751F\u7387\u500D\u7387 */
+  devFormExtra: 6.0,    /* \u80B2\u6210\u5951\u7D04\u4E2D\u306F\u80B2\u6210\u306E\u58C1\u3092\u76F8\u6BBA\u3059\u308B\u8FFD\u52A0\u5206 */
+  formMin: 9.5, formSpan: 3.0,   /* \u5358\u5E74\u306E\u8ABF\u5B50\u4E0A\u4E57\u305B 9.5\u301C12.5 */
+  backlash: 3.4,        /* \u7FCC\u5E74\u306E\u53CD\u52D5\uFF08\u8ABF\u5B50\u30DE\u30A4\u30CA\u30B9\uFF09 */
+  maxBreakouts: 4,      /* \u751F\u6DAF\u306E\u4E0A\u9650\uFF08\u9577\u671F\u7A4D\u307F\u4E0A\u3052\u6291\u5236\uFF09 */
+  cooldownYears: 2,     /* \u30D6\u30EC\u30A4\u30AF\u9593\u9694\u306E\u4E0B\u9650 */
+  stats: { eligible: 0, breakouts: 0 }  /* \u6E2C\u5B9A\u7528\uFF08\u30BB\u30FC\u30D6\u5BFE\u8C61\u5916\uFF09 */
+};
+function ensureDs6(player) {
+  if (!player || !player.ds) return null;
+  if (!player.ds.ds6 || typeof player.ds.ds6 !== 'object') {
+    player.ds.ds6 = { breakouts: 0, lastBreakoutYear: 0, backlashYear: 0 };
+  }
+  return player.ds.ds6;
+}
+var origEnsureDsDs6 = ensureDs;
+ensureDs = function(player) {
+  var ds = origEnsureDsDs6(player);
+  if (player && ds) ensureDs6(player);
+  return ds;
+};
+function ds6DevOrigin(player) {
+  if (player.foreign) return false;
+  if (player.ds && player.ds.ds4 && player.ds.ds4.devOrigin) return true;
+  return !!(player.draftSlot && player.draftSlot.tier);
+}
+var origSeasonDs6 = E.season;
+E.season = function(player) {
+  if (player !== p) return origSeasonDs6(player);
+  ensureDs(player);
+  var st6 = ensureDs6(player);
+  if (player.alive && !player.growthPending) E.growthStage(player);
+  var g = player.growthPending;
+  var year = player.year + 1;
+  var breakout = 0;
+  if (g && !g.ds6SeasonApplied) {
+    g.ds6SeasonApplied = true;
+    g.choice = g.choice || {};
+    var form6 = 0;
+    /* \u7FCC\u5E74\u306E\u53CD\u52D5\uFF1A\u30D6\u30EC\u30A4\u30AF\u306E\u7FCC\u5E74\u306F\u76F8\u624B\u306E\u5BFE\u7B56\u3068\u75B2\u52B4\u3067\u5C11\u3057\u843D\u3061\u308B */
+    if (st6 && st6.backlashYear === year) {
+      form6 -= DS6.backlash;
+      st6.backlashYear = 0;
+    }
+    /* \u5358\u5E74\u30D6\u30EC\u30A4\u30AF\u62BD\u9078\uFF1A\u80B2\u6210\u51FA\u8EAB\u306E\u307F\u3002\u652F\u914D\u4E0B\u767B\u9332\u5F8C\u306E\u5358\u5E74\u7206\u767A\u306B
+       \u52A0\u3048\u3001\u80B2\u6210\u5951\u7D04\u4E2D\u3067\u3082\u4E8C\u8ECD\u7121\u53CC\u304B\u3089\u652F\u914D\u4E0B\u767B\u9332\u3092\u52DD\u3061\u53D6\u308A
+       \u305D\u306E\u307E\u307E\u4E00\u8ECD\u3067\u9802\u70B9\u306B\u5C4A\u304F\u5E74\u304C\u3042\u308A\u5F97\u308B\u3002\u80FD\u529B\u304C\u30BF\u30A4\u30C8\u30EB\u570F\u306B
+       \u8FD1\u3044\u307B\u3069\u8D77\u304D\u3084\u3059\u304F\u3001\u5C02\u9580\u8077\uFF08\u6551\u63F4\u30FB\u4EE3\u8D70\u30FB\u5B88\u5099\u56FA\u3081\u7B49\uFF09\u3067\u3082
+       \u9802\u70B9\u306B\u5C4A\u304F\u5358\u5E74\u306E\u7206\u767A\u3068\u3057\u3066\u6271\u3046\u3002 */
+    if (st6 && player.alive && ds6DevOrigin(player)
+        && (player.league === 'NPB' || player.league === 'MLB')
+        && (player.age || 0) <= 34
+        && player.base >= DS6.minBase
+        && st6.breakouts < DS6.maxBreakouts
+        && year - (st6.lastBreakoutYear || 0) >= DS6.cooldownYears) {
+      DS6.stats.eligible++;
+      var prob6 = dsClamp(
+        DS6.probBase + (player.base - 55) * DS6.probPerBase,
+        0.01, DS6.probCap);
+      if (player.dev) prob6 *= DS6.devProbMul;
+      if (Math.random() < prob6) {
+        DS6.stats.breakouts++;
+        breakout = DS6.formMin + Math.random() * DS6.formSpan
+          + (player.dev ? DS6.devFormExtra : 0);
+        form6 += breakout;
+        st6.breakouts++;
+        st6.lastBreakoutYear = year;
+        st6.backlashYear = year + 1;
+      }
+    }
+    if (form6) g.choice.form = (g.choice.form || 0) + form6;
+    g.ds6Breakout = Math.round(breakout * 10) / 10;
+  } else if (g && g.ds6Breakout) {
+    breakout = g.ds6Breakout;
+  }
+  var s6 = origSeasonDs6(player);
+  if (s6 && breakout > 0) {
+    s6.ds6Breakout = Math.round(breakout * 10) / 10;
+    if ((s6.war || 0) >= 2 || (s6.awards || []).length > 0) {
+      s6.events.push('\u80B2\u6210\u51FA\u8EAB\u306E\u5358\u5E74\u30D6\u30EC\u30A4\u30AF\uFF01\u652F\u914D\u4E0B\u306E\u5E2D\u3092\u63B4\u3093\u3067\u304B\u3089\u3001'
+        + '\u4E00\u6C17\u306B\u9802\u70B9\u3078\u99C6\u3051\u4E0A\u304C\u3063\u305F\u30B7\u30FC\u30BA\u30F3');
+      ds3News('\u80B2\u6210\u51FA\u8EAB\u306E\u30D6\u30EC\u30A4\u30AF\uFF01\uFF01',
+        '\u80B2\u6210\u304B\u3089\u9019\u3044\u4E0A\u304C\u308A\u3001\u5358\u5E74\u3067\u30EA\u30FC\u30B0\u306E\u9802\u70B9\u306B\u5C4A\u3044\u305F', false, 90);
+    } else {
+      s6.events.push('\u4F55\u304B\u3092\u63B4\u3093\u3060\u30B7\u30FC\u30BA\u30F3\u3002\u80B2\u6210\u51FA\u8EAB\u306E\u610F\u5730\u3092\u898B\u305B\u305F');
+    }
+  }
+  return s6;
+};
+DS.debug.ds6 = function() {
+  if (!p) return null;
+  ensureDs(p);
+  return {
+    params: DS6,
+    state: JSON.parse(JSON.stringify(ensureDs6(p))),
+    devOrigin: ds6DevOrigin(p), dev: p.dev, base: p.base
+  };
 };
 })();
 
